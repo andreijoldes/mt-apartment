@@ -1340,8 +1340,8 @@ gsap.timeline()
   .from(".hero h1 .ln>span", {y: 22, stagger: .08}, .05)
   .from("[data-hero]", {y: 12, stagger: .05, duration: .6}, .1)
   .from("#collage .c1", {scale: 1.035, duration: 1.1}, 0)
-  .from("#collage .c2", {autoAlpha: 0, y: 24, duration: .8}, .2)
-  .from("#collage .badge", {autoAlpha: 0, y: 14, scale: .95, stagger: .1, ease: "back.out(1.7)", duration: .6}, .45);
+  .from("#collage .c2", {opacity: 0, y: 24, duration: .8}, .2)
+  .from("#collage .badge", {opacity: 0, y: 14, scale: .95, stagger: .1, ease: "back.out(1.7)", duration: .6}, .45);
 
 /* Colajul din hero – mișcare ușoară la scroll (doar pe calculator) */
 var mm = gsap.matchMedia();
@@ -1352,7 +1352,7 @@ mm.add("(min-width: 960px)", function(){
 
 /* Titluri, texte și grupuri: apar o singură dată, rapid */
 function reveal(targets, trigger, opts){
-  gsap.from(targets, Object.assign({y: 18, autoAlpha: 0, scrollTrigger: {trigger: trigger, start: "top 90%", once: true}}, opts || {}));
+  gsap.from(targets, Object.assign({y: 18, opacity: 0, scrollTrigger: {trigger: trigger, start: "top 90%", once: true}}, opts || {}));
 }
 gsap.utils.toArray("[data-split],[data-scrub],[data-reveal]").forEach(function(el){ reveal(el, el); });
 gsap.utils.toArray("[data-stagger]").forEach(function(el){ reveal(el.children, el, {stagger: .05, y: 22}); });
@@ -1360,7 +1360,7 @@ gsap.utils.toArray("[data-stagger]").forEach(function(el){ reveal(el.children, e
 /* Pozele: apar cu o ușoară mărire (fără efecte grele) */
 gsap.utils.toArray("[data-clip]").forEach(function(el){
   var img = el.querySelector("img");
-  gsap.from(el, {autoAlpha: 0, y: 20, duration: .8, scrollTrigger: {trigger: el, start: "top 92%", once: true}});
+  gsap.from(el, {opacity: 0, y: 20, duration: .8, scrollTrigger: {trigger: el, start: "top 92%", once: true}});
   if(img) gsap.from(img, {scale: 1.06, duration: 1.1, scrollTrigger: {trigger: el, start: "top 92%", once: true}});
 });
 
