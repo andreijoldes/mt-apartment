@@ -29,9 +29,9 @@
 <script>document.documentElement.classList.add("js")</script>
 
 <!-- ✏️ Titlul din Google -->
-<title>Cazare în Turda | M&T Apartment – apartament în regim hotelier</title>
+<title>Cazare Turda centru, lângă Salina Turda | M&amp;T Apartment</title>
 <!-- ✏️ Descrierea din Google -->
-<meta name="description" content="M&T Apartment: cazare în centrul Turzii, apartament privat cu intrare separată pentru până la 4 persoane, de la 200 lei/noapte. Rezervă direct pe WhatsApp.">
+<meta name="description" content="Apartament în regim hotelier în centrul Turzii, cu intrare separată, pentru până la 4 persoane. La 5 km de Salina Turda. De la 200 lei/noapte – rezervă direct pe WhatsApp.">
 <link rel="canonical" href="https://andreijoldes.github.io/mt-apartment/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ro_RO">
@@ -46,7 +46,7 @@
 <meta property="og:site_name" content="M&amp;T Apartment">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="ro" href="https://andreijoldes.github.io/mt-apartment/">
-<link rel="alternate" hreflang="en" href="https://andreijoldes.github.io/mt-apartment/?lang=en">
+<link rel="alternate" hreflang="en" href="https://andreijoldes.github.io/mt-apartment/en.html">
 <link rel="alternate" hreflang="x-default" href="https://andreijoldes.github.io/mt-apartment/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#FBF7F1">
@@ -56,11 +56,11 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 
-<!-- Fonturi: Newsreader (titluri – elegant, cald, ca într-o revistă) + Manrope (text – curat, serios și prietenos) -->
-<link rel="preload" as="image" href="imagini/living.webp" fetchpriority="high">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Manrope:wght@400..700&display=swap" rel="stylesheet">
+<!-- Fonturi: Newsreader (titluri – elegant, cald, ca într-o revistă) + Manrope (text – curat, serios și prietenos).
+     Sunt găzduite pe site (folderul "fonturi"): se încarcă mai repede și nu trimit vizitatorii la Google (GDPR). -->
+<link rel="preload" as="image" href="imagini/living-800.webp" imagesrcset="imagini/living-480.webp 480w, imagini/living-800.webp 800w, imagini/living.webp 1392w" imagesizes="(min-width:980px) 450px, 72vw" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="fonturi/newsreader-normal-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonturi/manrope-normal-latin.woff2" crossorigin>
 
 <!-- Date pentru Google. ✏️ Schimbă aici dacă schimbi telefonul, e-mailul sau prețul -->
 <script type="application/ld+json">
@@ -68,6 +68,62 @@
 </script>
 
 <style>
+/* Fonturile găzduite local (latin + latin-ext, pentru ă â î ș ț) */
+/* Manrope normal – latin-ext */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(fonturi/manrope-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Manrope normal – latin */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(fonturi/manrope-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Newsreader italic – latin-ext */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(fonturi/newsreader-italic-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Newsreader italic – latin */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(fonturi/newsreader-italic-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Newsreader normal – latin-ext */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(fonturi/newsreader-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Newsreader normal – latin */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(fonturi/newsreader-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* =====================================================================
    1. CULORI ȘI FONTURI  (✏️) – culorile sunt luate din apartament:
       pereții aurii din living, peretele mov din dormitor, canapeaua, perna teracota, lemnul de stejar
@@ -77,14 +133,14 @@
   --oat:#F4ECE1;     /* fundal secundar – ovăz */
   --linen:#EADFD0;   /* linii, casete */
   --honey:#C8955A;   /* auriul pereților din living */
-  --clay:#B4654A;    /* teracota pernei – butoanele principale */
-  --clay-d:#9A5139;
+  --clay:#AC5E44;    /* teracota pernei – butoanele principale (nuanță ajustată pentru contrast bun pe butoane) */
+  --clay-d:#934D36;
   --mauve:#8C6F80;   /* movul peretelui din dormitor */
   --sage:#7F8F6C;
   --cocoa:#4B3428;   /* maro cald – titluri și secțiunile închise */
   --ink:#3A2A21;     /* text principal */
   --body:#5C4B41;
-  --muted:#8A786C;
+  --muted:#76645A;   /* text secundar – destul de închis ca să se citească ușor */
   --line:rgba(75,52,40,.13);
   --line-d:rgba(251,247,241,.18);
 
@@ -362,6 +418,12 @@ html[data-lang="ro"] [lang="en"]:not(html),html[data-lang="en"] [lang="ro"]:not(
 .around{display:grid;gap:2rem;margin-top:clamp(3.5rem,7vw,5rem);align-items:center}
 .map{position:relative;border-radius:var(--r);overflow:hidden;min-height:360px;background:var(--oat);box-shadow:var(--shadow)}
 .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:sepia(.25) saturate(.85)}
+/* Harta se încarcă doar la click: pagina e mai rapidă și Google nu pune cookie-uri până nu vrea vizitatorul */
+.map-load{position:absolute;inset:0;width:100%;border:0;cursor:pointer;display:grid;place-content:center;justify-items:center;gap:.7rem;padding:1.5rem;text-align:center;color:var(--ink);font:600 1.05rem var(--sans);background:radial-gradient(circle at 50% 42%,rgba(172,94,68,.14),transparent 50%),repeating-linear-gradient(0deg,transparent 0 46px,rgba(75,52,40,.07) 46px 48px),repeating-linear-gradient(90deg,transparent 0 46px,rgba(75,52,40,.07) 46px 48px),var(--oat)}
+.map-load .pin{width:66px;height:66px;border-radius:50%;background:var(--clay);display:grid;place-items:center;box-shadow:0 16px 30px -12px rgba(172,94,68,.75);transition:transform .5s var(--ease)}
+.map-load .pin svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:1.8}
+.map-load:hover .pin{transform:translateY(-5px)}
+.map-load small{font:500 .82rem var(--sans);color:var(--muted)}
 .chips{list-style:none;margin:1.2rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
 .chips li{border-radius:999px;padding:.5rem 1rem;font:500 .88rem var(--sans);color:var(--ink);background:#fff;box-shadow:0 0 0 1px var(--line)}
 .credit{margin-top:1.4rem;font-size:.85rem;color:var(--muted)}
@@ -478,7 +540,7 @@ html[data-lang="ro"] [lang="en"]:not(html),html[data-lang="en"] [lang="ro"]:not(
 @media (min-width:860px){.contact-grid{grid-template-columns:repeat(3,1fr)}}
 footer{background:var(--cocoa);color:rgba(251,247,241,.65);padding:clamp(3.5rem,7vw,5rem) 0 calc(6.5rem + env(safe-area-inset-bottom,0px));font:400 .95rem/1.8 var(--sans);overflow:hidden}
 footer .f-top{display:grid;gap:2rem;padding-bottom:2.5rem;border-bottom:1px solid var(--line-d)}
-footer h4{margin:0 0 .6rem;font:600 .8rem var(--sans);color:#E4B98A}
+footer h3{margin:0 0 .6rem;font:600 .8rem/1.5 var(--sans);letter-spacing:normal;color:#E4B98A}
 footer a{color:var(--cream);text-decoration:none}
 footer a:hover{color:#E4B98A}
 footer .f-list{display:grid}
@@ -613,7 +675,7 @@ footer .pill:hover{background:rgba(251,247,241,.2);color:var(--cream)}
 <section class="hero" aria-label="M&T Apartment">
   <div class="wrap hero-grid">
     <div>
-      <div class="tag" data-hero><b><svg viewBox="0 0 32 32"><use href="#i-pin"/></svg></b><span lang="ro">Centrul Turzii · Cluj</span><span lang="en">Central Turda · Cluj</span></div>
+      <div class="tag" data-hero><b><svg viewBox="0 0 32 32"><use href="#i-pin"/></svg></b><span lang="ro">Cazare în centrul Turzii · Cluj</span><span lang="en">Stay in central Turda · Cluj</span></div>
       <!-- ✏️ Titlul (fiecare rând e un <span class="ln">) -->
       <h1>
         <span lang="ro"><span class="ln"><span>Ca acasă,</span></span><span class="ln"><span><em>în inima</em></span></span><span class="ln"><span>Turzii.</span></span></span>
@@ -631,8 +693,8 @@ footer .pill:hover{background:rgba(251,247,241,.2);color:var(--cream)}
       </div>
     </div>
     <div class="collage" id="collage">
-      <div class="photo c1" data-cursor="view"><img src="imagini/living.webp" width="1392" height="1800" alt="Livingul M&amp;T Apartment, luminos, cu canapea colțar" fetchpriority="high"></div>
-      <div class="photo c2" data-cursor="view"><img src="imagini/dormitor-detaliu.webp" width="1392" height="1800" alt="Dormitorul cu pat matrimonial și prosoape pregătite"></div>
+      <div class="photo c1" data-cursor="view"><img src="imagini/living.webp" width="1392" height="1800" srcset="imagini/living-480.webp 480w, imagini/living-800.webp 800w, imagini/living.webp 1392w" sizes="(min-width:980px) 450px, 72vw" alt="Livingul M&amp;T Apartment, luminos, cu canapea colțar" fetchpriority="high"></div>
+      <div class="photo c2" data-cursor="view"><img src="imagini/dormitor-detaliu.webp" width="1392" height="1800" srcset="imagini/dormitor-detaliu-480.webp 480w, imagini/dormitor-detaliu-800.webp 800w, imagini/dormitor-detaliu.webp 1392w" sizes="(min-width:980px) 290px, 46vw" alt="Dormitorul cu pat matrimonial și prosoape pregătite"></div>
       <a class="badge b2" href="#recenzii" style="text-decoration:none"><div class="ic"><svg viewBox="0 0 32 32"><use href="#i-star"/></svg></div><div><b>4,9 <span class="stars" style="font-size:.9rem">★</span></b><span lang="ro">Preferat de oaspeți pe Airbnb</span><span lang="en">Airbnb Guest favourite</span></div></a>
       <div class="badge b1"><div class="ic"><svg viewBox="0 0 32 32"><use href="#i-key"/></svg></div><div><span lang="ro">de la</span><span lang="en">from</span><b><span data-price>200</span> lei</b><span lang="ro">pe noapte</span><span lang="en">per night</span></div></div>
     </div>
@@ -659,8 +721,8 @@ footer .pill:hover{background:rgba(251,247,241,.2);color:var(--cream)}
     <p class="manifest" data-scrub><span lang="ro">Intri pe ușa ta, lași bagajele jos și te simți <em>ca acasă.</em> Un spațiu cald, curat și primitor, gândit pentru <em>momente liniștite</em> împreună.</span><span lang="en">Walk through your own door, drop your bags and feel <em>at home.</em> A warm, clean and welcoming space made for <em>quiet moments</em> together.</span></p>
     <div class="intro-grid">
       <div class="intro-photos">
-        <div class="photo" data-clip data-cursor="view"><img src="imagini/living-intrare.webp" width="1392" height="1800" alt="Livingul, cu vedere spre dormitor" loading="lazy" data-parallax="-8"></div>
-        <div class="photo" data-clip data-cursor="view"><img src="imagini/bucatarie-detaliu.webp" width="1392" height="1800" alt="Bucătăria complet utilată, cu espressor și mașină de spălat" loading="lazy" data-parallax="-14"></div>
+        <div class="photo" data-clip data-cursor="view"><img src="imagini/living-intrare.webp" width="1392" height="1800" srcset="imagini/living-intrare-480.webp 480w, imagini/living-intrare-800.webp 800w, imagini/living-intrare.webp 1392w" sizes="(min-width:960px) 25vw, 50vw" alt="Livingul, cu vedere spre dormitor" loading="lazy" data-parallax="-8"></div>
+        <div class="photo" data-clip data-cursor="view"><img src="imagini/bucatarie-detaliu.webp" width="1392" height="1800" srcset="imagini/bucatarie-detaliu-480.webp 480w, imagini/bucatarie-detaliu-800.webp 800w, imagini/bucatarie-detaliu.webp 1392w" sizes="(min-width:960px) 25vw, 50vw" alt="Bucătăria complet utilată, cu espressor și mașină de spălat" loading="lazy" data-parallax="-14"></div>
       </div>
       <div data-reveal>
         <p><span lang="ro">Apartamentul are un dormitor cu pat matrimonial, un living cu canapea colțar care se face pat pentru încă două persoane, o bucătărie complet utilată și o baie modernă cu duș.</span><span lang="en">The apartment has a bedroom with a double bed, a living room with a corner sofa that turns into a bed for two more guests, a fully equipped kitchen and a modern bathroom with a walk-in shower.</span></p>
@@ -690,23 +752,23 @@ footer .pill:hover{background:rgba(251,247,241,.2);color:var(--cream)}
     </div>
     <div class="rooms-track" id="rooms-track">
       <article class="room">
-        <div class="photo" data-cursor="view"><img src="imagini/living.webp" width="1392" height="1800" alt="Living cu canapea colțar, măsuță și ferestre mari" loading="lazy"></div>
+        <div class="photo" data-cursor="view"><img src="imagini/living.webp" width="1392" height="1800" srcset="imagini/living-480.webp 480w, imagini/living-800.webp 800w, imagini/living.webp 1392w" sizes="(min-width:960px) 380px, 82vw" alt="Living cu canapea colțar, măsuță și ferestre mari" loading="lazy"></div>
         <div class="room-txt"><span class="room-tag">Living</span><h3><span lang="ro">Seri în familie</span><span lang="en">Family evenings</span></h3><p><span lang="ro">Canapea colțar comodă, Smart TV și multă lumină naturală. Locul unde vă strângeți seara.</span><span lang="en">A comfy corner sofa, Smart TV and lots of natural light – the place to gather in the evening.</span></p></div>
       </article>
       <article class="room">
-        <div class="photo" data-cursor="view"><img src="imagini/dormitor.webp" width="1392" height="1800" alt="Dormitor cu pat matrimonial și dulap cu oglindă" loading="lazy"></div>
+        <div class="photo" data-cursor="view"><img src="imagini/dormitor.webp" width="1392" height="1800" srcset="imagini/dormitor-480.webp 480w, imagini/dormitor-800.webp 800w, imagini/dormitor.webp 1392w" sizes="(min-width:960px) 380px, 82vw" alt="Dormitor cu pat matrimonial și dulap cu oglindă" loading="lazy"></div>
         <div class="room-txt"><span class="room-tag"><span lang="ro">Dormitor</span><span lang="en">Bedroom</span></span><h3><span lang="ro">Somn liniștit</span><span lang="en">Restful sleep</span></h3><p><span lang="ro">Pat matrimonial cu lenjerie albă, dulap mare cu oglindă și prosoape pregătite la sosire.</span><span lang="en">A double bed with crisp white linen, a large mirrored wardrobe and towels ready when you arrive.</span></p></div>
       </article>
       <article class="room">
-        <div class="photo" data-cursor="view"><img src="imagini/bucatarie.webp" width="1392" height="1800" alt="Bucătărie cu plită, cuptor și hotă" loading="lazy"></div>
+        <div class="photo" data-cursor="view"><img src="imagini/bucatarie.webp" width="1392" height="1800" srcset="imagini/bucatarie-480.webp 480w, imagini/bucatarie-800.webp 800w, imagini/bucatarie.webp 1392w" sizes="(min-width:960px) 380px, 82vw" alt="Bucătărie cu plită, cuptor și hotă" loading="lazy"></div>
         <div class="room-txt"><span class="room-tag"><span lang="ro">Bucătărie</span><span lang="en">Kitchen</span></span><h3><span lang="ro">Micul dejun, la tine</span><span lang="en">Breakfast your way</span></h3><p><span lang="ro">Plită, cuptor, hotă, frigider și espressor – gătești ca acasă, când vrei.</span><span lang="en">Hob, oven, hood, fridge and coffee machine – cook just like at home, whenever you like.</span></p></div>
       </article>
       <article class="room">
-        <div class="photo" data-cursor="view"><img src="imagini/baie.webp" width="1392" height="1800" alt="Baie modernă cu duș cu pereți de sticlă" loading="lazy"></div>
+        <div class="photo" data-cursor="view"><img src="imagini/baie.webp" width="1392" height="1800" srcset="imagini/baie-480.webp 480w, imagini/baie-800.webp 800w, imagini/baie.webp 1392w" sizes="(min-width:960px) 380px, 82vw" alt="Baie modernă cu duș cu pereți de sticlă" loading="lazy"></div>
         <div class="room-txt"><span class="room-tag"><span lang="ro">Baie</span><span lang="en">Bathroom</span></span><h3><span lang="ro">Duș și relaxare</span><span lang="en">Fresh &amp; relaxed</span></h3><p><span lang="ro">Baie modernă cu duș walk-in cu pereți de sticlă, doar pentru voi.</span><span lang="en">A modern bathroom with a glass walk-in shower, just for you.</span></p></div>
       </article>
       <article class="room">
-        <div class="photo" data-cursor="view"><img src="imagini/canapea-extinsa.webp" width="1392" height="1800" alt="Canapeaua din living extinsă ca pat" loading="lazy"></div>
+        <div class="photo" data-cursor="view"><img src="imagini/canapea-extinsa.webp" width="1392" height="1800" srcset="imagini/canapea-extinsa-480.webp 480w, imagini/canapea-extinsa-800.webp 800w, imagini/canapea-extinsa.webp 1392w" sizes="(min-width:960px) 380px, 82vw" alt="Canapeaua din living extinsă ca pat" loading="lazy"></div>
         <div class="room-txt"><span class="room-tag"><span lang="ro">Loc în plus</span><span lang="en">Extra space</span></span><h3><span lang="ro">Încă un pat, când e nevoie</span><span lang="en">An extra bed, when needed</span></h3><p><span lang="ro">Canapeaua din living se extinde ușor într-un pat pentru încă două persoane.</span><span lang="en">The living-room sofa easily opens into a bed for two more guests.</span></p></div>
       </article>
     </div>
@@ -726,16 +788,16 @@ footer .pill:hover{background:rgba(251,247,241,.2);color:var(--cream)}
       <p class="sub" data-reveal><span lang="ro">Poze reale, făcute de noi în apartament.</span><span lang="en">Real photos, taken by us in the apartment.</span></p>
     </div>
     <div class="gallery" id="gallery" data-stagger>
-      <figure class="big"><div class="photo" data-cursor="view"><img src="imagini/living.webp" width="1392" height="1800" alt="Living luminos cu canapea colțar" loading="lazy"></div><figcaption>Living</figcaption></figure>
-      <figure><div class="photo" data-cursor="view"><img src="imagini/dormitor.webp" width="1392" height="1800" alt="Dormitor cu pat matrimonial" loading="lazy"></div><figcaption><span lang="ro">Dormitor</span><span lang="en">Bedroom</span></figcaption></figure>
-      <figure><div class="photo" data-cursor="view"><img src="imagini/bucatarie.webp" width="1392" height="1800" alt="Bucătărie utilată" loading="lazy"></div><figcaption><span lang="ro">Bucătărie</span><span lang="en">Kitchen</span></figcaption></figure>
-      <figure><div class="photo" data-cursor="view"><img src="imagini/baie.webp" width="1392" height="1800" alt="Baie cu duș walk-in" loading="lazy"></div><figcaption><span lang="ro">Baie</span><span lang="en">Bathroom</span></figcaption></figure>
-      <figure><div class="photo" data-cursor="view"><img src="imagini/living-tv.webp" width="1392" height="1800" alt="Living cu Smart TV și măsuță de marmură" loading="lazy"></div><figcaption><span lang="ro">Living · TV</span><span lang="en">Living · TV</span></figcaption></figure>
-      <figure class="big"><div class="photo" data-cursor="view"><img src="imagini/dormitor-dulap.webp" width="1392" height="1800" alt="Dormitor cu dulap mare cu oglindă" loading="lazy"></div><figcaption><span lang="ro">Dormitor</span><span lang="en">Bedroom</span></figcaption></figure>
-      <figure><div class="photo" data-cursor="view"><img src="imagini/canapea-extinsa.webp" width="1392" height="1800" alt="Canapeaua extinsă ca pat" loading="lazy"></div><figcaption><span lang="ro">Canapea extensibilă</span><span lang="en">Sofa bed</span></figcaption></figure>
-      <figure><div class="photo" data-cursor="view"><img src="imagini/bucatarie-detaliu.webp" width="1392" height="1800" alt="Bucătărie cu espressor și mașină de spălat" loading="lazy"></div><figcaption><span lang="ro">Espressor</span><span lang="en">Coffee corner</span></figcaption></figure>
-      <figure><div class="photo" data-cursor="view"><img src="imagini/living-intrare.webp" width="1392" height="1800" alt="Living cu vedere spre dormitor" loading="lazy"></div><figcaption><span lang="ro">Living → dormitor</span><span lang="en">Living → bedroom</span></figcaption></figure>
-      <figure><div class="photo" data-cursor="view"><img src="imagini/dormitor-detaliu.webp" width="1392" height="1800" alt="Pat cu prosoape pregătite" loading="lazy"></div><figcaption><span lang="ro">Prosoape incluse</span><span lang="en">Towels included</span></figcaption></figure>
+      <figure class="big"><div class="photo" data-cursor="view"><img src="imagini/living.webp" width="1392" height="1800" srcset="imagini/living-480.webp 480w, imagini/living-800.webp 800w, imagini/living.webp 1392w" sizes="(min-width:860px) 50vw, 100vw" alt="Living luminos cu canapea colțar" loading="lazy"></div><figcaption>Living</figcaption></figure>
+      <figure><div class="photo" data-cursor="view"><img src="imagini/dormitor.webp" width="1392" height="1800" srcset="imagini/dormitor-480.webp 480w, imagini/dormitor-800.webp 800w, imagini/dormitor.webp 1392w" sizes="(min-width:860px) 25vw, 50vw" alt="Dormitor cu pat matrimonial" loading="lazy"></div><figcaption><span lang="ro">Dormitor</span><span lang="en">Bedroom</span></figcaption></figure>
+      <figure><div class="photo" data-cursor="view"><img src="imagini/bucatarie.webp" width="1392" height="1800" srcset="imagini/bucatarie-480.webp 480w, imagini/bucatarie-800.webp 800w, imagini/bucatarie.webp 1392w" sizes="(min-width:860px) 25vw, 50vw" alt="Bucătărie utilată" loading="lazy"></div><figcaption><span lang="ro">Bucătărie</span><span lang="en">Kitchen</span></figcaption></figure>
+      <figure><div class="photo" data-cursor="view"><img src="imagini/baie.webp" width="1392" height="1800" srcset="imagini/baie-480.webp 480w, imagini/baie-800.webp 800w, imagini/baie.webp 1392w" sizes="(min-width:860px) 25vw, 50vw" alt="Baie cu duș walk-in" loading="lazy"></div><figcaption><span lang="ro">Baie</span><span lang="en">Bathroom</span></figcaption></figure>
+      <figure><div class="photo" data-cursor="view"><img src="imagini/living-tv.webp" width="1392" height="1800" srcset="imagini/living-tv-480.webp 480w, imagini/living-tv-800.webp 800w, imagini/living-tv.webp 1392w" sizes="(min-width:860px) 25vw, 50vw" alt="Living cu Smart TV și măsuță de marmură" loading="lazy"></div><figcaption><span lang="ro">Living · TV</span><span lang="en">Living · TV</span></figcaption></figure>
+      <figure class="big"><div class="photo" data-cursor="view"><img src="imagini/dormitor-dulap.webp" width="1392" height="1800" srcset="imagini/dormitor-dulap-480.webp 480w, imagini/dormitor-dulap-800.webp 800w, imagini/dormitor-dulap.webp 1392w" sizes="(min-width:860px) 50vw, 100vw" alt="Dormitor cu dulap mare cu oglindă" loading="lazy"></div><figcaption><span lang="ro">Dormitor</span><span lang="en">Bedroom</span></figcaption></figure>
+      <figure><div class="photo" data-cursor="view"><img src="imagini/canapea-extinsa.webp" width="1392" height="1800" srcset="imagini/canapea-extinsa-480.webp 480w, imagini/canapea-extinsa-800.webp 800w, imagini/canapea-extinsa.webp 1392w" sizes="(min-width:860px) 25vw, 50vw" alt="Canapeaua extinsă ca pat" loading="lazy"></div><figcaption><span lang="ro">Canapea extensibilă</span><span lang="en">Sofa bed</span></figcaption></figure>
+      <figure><div class="photo" data-cursor="view"><img src="imagini/bucatarie-detaliu.webp" width="1392" height="1800" srcset="imagini/bucatarie-detaliu-480.webp 480w, imagini/bucatarie-detaliu-800.webp 800w, imagini/bucatarie-detaliu.webp 1392w" sizes="(min-width:860px) 25vw, 50vw" alt="Bucătărie cu espressor și mașină de spălat" loading="lazy"></div><figcaption><span lang="ro">Espressor</span><span lang="en">Coffee corner</span></figcaption></figure>
+      <figure><div class="photo" data-cursor="view"><img src="imagini/living-intrare.webp" width="1392" height="1800" srcset="imagini/living-intrare-480.webp 480w, imagini/living-intrare-800.webp 800w, imagini/living-intrare.webp 1392w" sizes="(min-width:860px) 25vw, 50vw" alt="Living cu vedere spre dormitor" loading="lazy"></div><figcaption><span lang="ro">Living → dormitor</span><span lang="en">Living → bedroom</span></figcaption></figure>
+      <figure><div class="photo" data-cursor="view"><img src="imagini/dormitor-detaliu.webp" width="1392" height="1800" srcset="imagini/dormitor-detaliu-480.webp 480w, imagini/dormitor-detaliu-800.webp 800w, imagini/dormitor-detaliu.webp 1392w" sizes="(min-width:860px) 25vw, 50vw" alt="Pat cu prosoape pregătite" loading="lazy"></div><figcaption><span lang="ro">Prosoape incluse</span><span lang="en">Towels included</span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -792,7 +854,7 @@ footer .pill:hover{background:rgba(251,247,241,.2);color:var(--cream)}
     <div class="t-grid" data-stagger>
       <article class="spot">
         <div class="pic"><div class="art"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 300V140Q200 20 400 140V300Z" fill="rgba(0,0,0,.22)"/><circle cx="200" cy="190" r="62" fill="none" stroke="rgba(251,247,241,.4)" stroke-width="2"/><path d="M200 128v124M138 190h124" stroke="rgba(251,247,241,.25)" stroke-width="1.5"/><ellipse cx="200" cy="285" rx="120" ry="12" fill="rgba(228,185,138,.4)"/></svg></div>
-          <img data-commons="1/12/Salina_Turda_-_panoramio_(7).jpg" alt="Interiorul Salinei Turda" loading="lazy"></div>
+          <img src="imagini/salina-turda-600.webp" srcset="imagini/salina-turda-600.webp 600w, imagini/salina-turda.webp 1200w" sizes="(min-width:1180px) 40vw, (min-width:760px) 50vw, 100vw" width="1200" height="900" decoding="async" alt="Interiorul Salinei Turda" loading="lazy"></div>
         <span class="dist">~5 km</span>
         <div class="body">
           <h3>Salina Turda</h3>
@@ -803,7 +865,7 @@ footer .pill:hover{background:rgba(251,247,241,.2);color:var(--cream)}
       </article>
       <article class="spot">
         <div class="pic"><div class="art"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 300V60l60 30 30-50 50 90v170Z" fill="rgba(0,0,0,.25)"/><path d="M400 300V40l-50 40-40-30-60 110v140Z" fill="rgba(0,0,0,.25)"/><path d="M196 300c2-40 6-80 4-120" stroke="rgba(190,220,230,.5)" stroke-width="3" fill="none"/></svg></div>
-          <img data-commons="1/1d/Cheile_Turzii_(Turda_Gorges).jpg" alt="Pârâul Hășdate în Cheile Turzii" loading="lazy"></div>
+          <img src="imagini/cheile-turzii-600.webp" srcset="imagini/cheile-turzii-600.webp 600w, imagini/cheile-turzii.webp 1200w" sizes="(min-width:1180px) 40vw, (min-width:760px) 50vw, 100vw" width="1200" height="900" decoding="async" alt="Pârâul Hășdate în Cheile Turzii" loading="lazy"></div>
         <span class="dist">~13 km</span>
         <div class="body">
           <h3><span lang="ro">Cheile Turzii</span><span lang="en">Turda Gorge</span></h3>
@@ -814,7 +876,7 @@ footer .pill:hover{background:rgba(251,247,241,.2);color:var(--cream)}
       </article>
       <article class="spot">
         <div class="pic"><div class="art"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M80 120h240l-120-50Z" fill="rgba(0,0,0,.22)"/><g fill="rgba(0,0,0,.2)"><rect x="100" y="130" width="22" height="140"/><rect x="160" y="130" width="22" height="140"/><rect x="218" y="130" width="22" height="140"/><rect x="278" y="130" width="22" height="140"/></g></svg></div>
-          <img data-commons="6/67/Castra_Potaissa-5.jpg" alt="Ruinele castrului roman Potaissa din Turda" loading="lazy"></div>
+          <img src="imagini/castrul-potaissa-600.webp" srcset="imagini/castrul-potaissa-600.webp 600w, imagini/castrul-potaissa.webp 1200w" sizes="(min-width:1180px) 40vw, (min-width:760px) 50vw, 100vw" width="1200" height="900" decoding="async" alt="Ruinele castrului roman Potaissa din Turda" loading="lazy"></div>
         <span class="dist"><span lang="ro">În oraș</span><span lang="en">In town</span></span>
         <div class="body">
           <h3><span lang="ro">Castrul Roman Potaissa</span><span lang="en">Potaissa Roman Fort</span></h3>
@@ -825,7 +887,7 @@ footer .pill:hover{background:rgba(251,247,241,.2);color:var(--cream)}
       </article>
       <article class="spot">
         <div class="pic"><div class="art"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="rgba(0,0,0,.22)"><rect x="40" y="150" width="70" height="150"/><path d="M120 300V120l40-30 40 30v180Z"/><rect x="210" y="140" width="80" height="160"/><rect x="300" y="170" width="60" height="130"/></g></svg></div>
-          <img data-commons="9/9e/2010_-_IMG_1176.jpg" alt="Clădire istorică în Piața Republicii din Turda" loading="lazy"></div>
+          <img src="imagini/centrul-turda-600.webp" srcset="imagini/centrul-turda-600.webp 600w, imagini/centrul-turda.webp 1200w" sizes="(min-width:1180px) 40vw, (min-width:760px) 50vw, 100vw" width="1200" height="900" decoding="async" alt="Clădire istorică în Piața Republicii din Turda" loading="lazy"></div>
         <span class="dist"><span lang="ro">La câțiva pași</span><span lang="en">Steps away</span></span>
         <div class="body">
           <h3><span lang="ro">Centrul istoric</span><span lang="en">Historic centre</span></h3>
@@ -856,7 +918,7 @@ footer .pill:hover{background:rgba(251,247,241,.2);color:var(--cream)}
         <p class="credit"><span lang="ro">Pozele cu Turda sunt imagini libere de pe Wikimedia Commons.</span><span lang="en">Turda photos are free images from Wikimedia Commons.</span> <a href="referinte.html"><span lang="ro">Vezi autorii și licențele</span><span lang="en">See authors &amp; licences</span></a></p>
       </div>
       <!-- ✏️ Harta arată orașul Turda. Pentru adresa exactă înlocuiește „Turda,+Romania” (doar cu acordul proprietarilor) -->
-      <div class="map" data-clip><iframe src="https://www.google.com/maps?q=Turda,+Romania&amp;z=14&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Harta Turda"></iframe></div>
+      <div class="map" data-clip><button type="button" class="map-load" data-src="https://www.google.com/maps?q=Turda,+Romania&amp;z=14&amp;output=embed"><span class="pin"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-pin"/></svg></span><span><span lang="ro">Vezi harta Turzii</span><span lang="en">Show the map of Turda</span></span><small><span lang="ro">Se încarcă Google Maps</span><span lang="en">Loads Google Maps</span></small></button></div>
     </div>
   </div>
 </section>
@@ -911,7 +973,7 @@ footer .pill:hover{background:rgba(251,247,241,.2);color:var(--cream)}
       <div class="big-price" data-reveal><b data-count="200" data-price>200</b><span><span lang="ro">lei / noapte</span><span lang="en">lei / night</span><br><span lang="ro">tarif de la</span><span lang="en">rates from</span></span></div>
       <p class="sub" data-reveal><span lang="ro">Prețul final depinde de perioadă și de numărul de nopți. Alege datele, iar noi îți confirmăm disponibilitatea și oferta.</span><span lang="en">The final price depends on the dates and number of nights. Pick your dates and we’ll confirm availability and your offer.</span></p>
       <ul class="perks" data-stagger>
-        <li><span lang="ro">Rezervi direct cu gazdele</span><span lang="en">Book directly with the hosts</span></li>
+        <li><span lang="ro">Rezervi direct cu gazdele, fără taxe de platformă</span><span lang="en">Book directly with the hosts – no platform fees</span></li>
         <li><span lang="ro">Confirmare pe WhatsApp sau telefonic</span><span lang="en">Confirmation via WhatsApp or phone</span></li>
         <li><span lang="ro">Lenjerie și prosoape curate incluse</span><span lang="en">Fresh linen and towels included</span></li>
         <li><span lang="ro">Nota 4,9 pe Airbnb · Preferat de oaspeți</span><span lang="en">Rated 4.9 on Airbnb · Guest favourite</span></li>
@@ -974,10 +1036,10 @@ footer .pill:hover{background:rgba(251,247,241,.2);color:var(--cream)}
 <footer>
   <div class="wrap">
     <div class="f-top">
-      <div><h4>M&amp;T Apartment</h4><span lang="ro">Apartament în regim hotelier în centrul orașului Turda. Ca acasă, oriunde ai fi venit.</span><span lang="en">A holiday apartment in the centre of Turda. Feel at home, wherever you came from.</span></div>
-      <div><h4><span lang="ro">Navigare</span><span lang="en">Navigate</span></h4><div class="f-list"><a href="#apartament"><span lang="ro">Apartamentul</span><span lang="en">Apartment</span></a><a href="#galerie"><span lang="ro">Galerie</span><span lang="en">Gallery</span></a><a href="#turda"><span lang="ro">Descoperă Turda</span><span lang="en">Explore Turda</span></a><a href="#rezerva"><span lang="ro">Rezervare</span><span lang="en">Booking</span></a></div></div>
-      <div><h4>Contact</h4><div class="f-list"><a href="tel:+40773921726">+40 773 921 726</a><a href="tel:+40753823927">+40 753 823 927</a><a data-wa href="#contact">WhatsApp</a></div></div>
-      <div><h4>E-mail</h4><div class="f-list"><a href="mailto:mt.central.apartament@gmail.com" style="word-break:break-all">mt.central.apartament@gmail.com</a></div></div>
+      <div><h3>M&amp;T Apartment</h3><span lang="ro">Apartament în regim hotelier în centrul orașului Turda. Ca acasă, oriunde ai fi venit.</span><span lang="en">A holiday apartment in the centre of Turda. Feel at home, wherever you came from.</span></div>
+      <div><h3><span lang="ro">Navigare</span><span lang="en">Navigate</span></h3><div class="f-list"><a href="#apartament"><span lang="ro">Apartamentul</span><span lang="en">Apartment</span></a><a href="#galerie"><span lang="ro">Galerie</span><span lang="en">Gallery</span></a><a href="#turda"><span lang="ro">Descoperă Turda</span><span lang="en">Explore Turda</span></a><a href="#rezerva"><span lang="ro">Rezervare</span><span lang="en">Booking</span></a></div></div>
+      <div><h3>Contact</h3><div class="f-list"><a href="tel:+40773921726">+40 773 921 726</a><a href="tel:+40753823927">+40 753 823 927</a><a data-wa href="#contact">WhatsApp</a></div></div>
+      <div><h3>E-mail</h3><div class="f-list"><a href="mailto:mt.central.apartament@gmail.com" style="word-break:break-all">mt.central.apartament@gmail.com</a></div></div>
     </div>
     <svg class="f-big" viewBox="0 0 880 470" role="img" aria-label="M&T Apartment"><use href="#logo"/></svg>
     <div class="f-bot">
@@ -1023,8 +1085,8 @@ var REVIEWS = [
 var AIRBNB_LINK = "https://www.airbnb.co.uk/rooms/1744196983275146929";   // ✏️ linkul anunțului (notele sunt scrise direct în secțiunea Recenzii)
 
 var SEO_EN = {
-  title: "Accommodation in Turda | M&T Apartment – feel at home",
-  description: "M&T Apartment: a private apartment in central Turda, Romania, with its own entrance for up to 4 guests, from 200 lei/night. Book directly on WhatsApp.",
+  title: "Turda Accommodation near Turda Salt Mine | M&T Apartment",
+  description: "Private holiday apartment in central Turda, Romania, with its own entrance for up to 4 guests, 5 km from Turda Salt Mine. From 200 lei/night – book directly on WhatsApp.",
   ogTitle: "M&T Apartment – Feel at home in central Turda",
   ogDescription: "Private apartment in central Turda, own entrance, up to 4 guests. From 200 lei/night."
 };
@@ -1047,10 +1109,11 @@ function setWaLinks(){
 }
 
 /* ---------- Limba ---------- */
-var SEO_RO = { title: document.title,
-  description: document.querySelector('meta[name="description"]').content,
-  ogTitle: document.querySelector('meta[property="og:title"]').content,
-  ogDescription: document.querySelector('meta[property="og:description"]').content };
+function roMeta(sel){ var m = document.querySelector(sel); return m ? (m.getAttribute("data-ro") || m.content) : ""; }
+var SEO_RO = { title: document.querySelector("title").getAttribute("data-ro") || document.title,
+  description: roMeta('meta[name="description"]'),
+  ogTitle: roMeta('meta[property="og:title"]'),
+  ogDescription: roMeta('meta[property="og:description"]') };
 function setMeta(s, v){ var m = document.querySelector(s); if(m) m.content = v; }
 function setLang(lang){
   currentLang = lang; root.lang = lang; root.setAttribute("data-lang", lang);
@@ -1064,7 +1127,12 @@ function setLang(lang){
   try{ localStorage.setItem("lang", lang); }catch(e){}
   if(hasGsap){ requestAnimationFrame(function(){ ScrollTrigger.refresh(); }); }
 }
-document.querySelectorAll("[data-setlang]").forEach(function(b){ b.addEventListener("click", function(){ setLang(b.getAttribute("data-setlang")); }); });
+document.querySelectorAll("[data-setlang]").forEach(function(b){ b.addEventListener("click", function(){
+  var lang = b.getAttribute("data-setlang");
+  setLang(lang);
+  /* adresa din bară arată limba aleasă (index / en.html), ca linkul copiat să deschidă aceeași limbă */
+  try{ var url = new URL(lang === "en" ? "en.html" : "./", location.href); url.hash = location.hash; history.replaceState(null, "", url); }catch(e){}
+}); });
 
 /* ---------- Pozele cu Turda de pe Wikimedia Commons (dacă nu merg, rămâne desenul) ---------- */
 document.querySelectorAll("img[data-commons]").forEach(function(img){
@@ -1077,7 +1145,7 @@ document.querySelectorAll("img[data-commons]").forEach(function(img){
 var EXT = [".jpg",".jpeg",".png",".webp",".JPG",".JPEG",".PNG",".WEBP"];
 document.querySelectorAll(".photo img").forEach(function(img){
   var base = (img.getAttribute("src") || "").replace(/\.[A-Za-z]+$/, ""), i = 0;
-  function next(){ if(i < EXT.length){ img.src = base + EXT[i++]; } else { var f = img.closest("figure[data-optional]"); if(f){ f.remove(); } else { img.remove(); } if(hasGsap) ScrollTrigger.refresh(); } }
+  function next(){ img.removeAttribute("srcset"); if(i < EXT.length){ img.src = base + EXT[i++]; } else { var f = img.closest("figure[data-optional]"); if(f){ f.remove(); } else { img.remove(); } if(hasGsap) ScrollTrigger.refresh(); } }
   img.addEventListener("error", next);
   if(img.complete && img.naturalWidth === 0){ next(); }
 });
@@ -1186,6 +1254,16 @@ function onScroll(){
 }
 window.addEventListener("scroll", onScroll, {passive: true});
 
+/* ---------- Harta: se încarcă la click ---------- */
+document.querySelectorAll(".map-load").forEach(function(b){
+  b.addEventListener("click", function(){
+    var f = document.createElement("iframe");
+    f.src = b.getAttribute("data-src"); f.title = currentLang === "en" ? "Map of Turda" : "Harta Turda";
+    f.referrerPolicy = "no-referrer-when-downgrade"; f.allowFullscreen = true;
+    b.parentNode.appendChild(f); b.remove();
+  });
+});
+
 /* ---------- Galeria mare ---------- */
 (function(){
   var lb = document.getElementById("lb"), big = lb.querySelector("img"), cap = lb.querySelector(".cap"), items = [], idx = 0, last;
@@ -1193,7 +1271,7 @@ window.addEventListener("scroll", onScroll, {passive: true});
     items = [];
     document.querySelectorAll("#gallery figure").forEach(function(f){
       var img = f.querySelector(".photo img");
-      if(img && img.naturalWidth > 0){ var fc = f.querySelector("figcaption"); items.push({src: img.currentSrc || img.src, alt: img.alt, fig: f, cap: fc ? fc.innerText.trim() : ""}); }
+      if(img && img.naturalWidth > 0){ var fc = f.querySelector("figcaption"); items.push({src: img.src, alt: img.alt, fig: f, cap: fc ? fc.innerText.trim() : ""}); }
     });
   }
   function show(i){ idx = (i + items.length) % items.length; var it = items[idx]; big.style.opacity = 0; setTimeout(function(){ big.src = it.src; big.alt = it.alt; big.style.opacity = 1; }, 120); cap.textContent = (it.cap ? it.cap + "  ·  " : "") + (idx + 1) + " / " + items.length; }
@@ -1229,7 +1307,9 @@ window.addEventListener("scroll", onScroll, {passive: true});
 
 /* ---------- Pornire: limba ---------- */
 var startLang = "ro";
-try{ var u = new URLSearchParams(location.search).get("lang"), s = localStorage.getItem("lang"); startLang = (u === "en" || u === "ro") ? u : (s === "en" ? "en" : "ro"); }catch(e){}
+var pageLang = root.getAttribute("data-lang") === "en" ? "en" : "ro";   // en.html pornește în engleză
+startLang = pageLang;
+try{ var u = new URLSearchParams(location.search).get("lang"), s = localStorage.getItem("lang"); startLang = (u === "en" || u === "ro") ? u : (pageLang === "en" ? "en" : (s === "en" ? "en" : "ro")); }catch(e){}
 setLang(startLang);
 try{ document.getElementById("yr").textContent = new Date().getFullYear(); }catch(e){}
 onScroll();

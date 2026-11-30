@@ -7,17 +7,22 @@ Site de prezentare pentru M&T Apartment, apartament în regim hotelier în centr
 ## Structura
 
 - `index.html` – tot site-ul (texte RO/EN, stiluri, scripturi). Caută ✏️ în fișier pentru locurile de modificat.
+- `en.html` – versiunea în engleză, **generată automat** din `index.html` de `build-en.py`. Nu o modifica direct.
+- `fonturi/` – fonturile Newsreader și Manrope, găzduite pe site (mai rapid și fără Google Fonts, bine pentru GDPR).
 - `referinte.html` – autorii și licențele pozelor cu Turda (nu o șterge).
 - `404.html` – pagina pentru adrese greșite.
-- `imagini/` – pozele apartamentului (`.webp`) și `og.jpg` (poza din previzualizarea linkului).
+- `imagini/` – pozele apartamentului (`.webp`) în 3 mărimi: `nume.webp` (mare), `nume-800.webp`, `nume-480.webp`.
+  Telefonul descarcă automat mărimea potrivită. Dacă schimbi o poză, înlocuiește toate 3 variantele.
+  Tot aici: pozele cu Turda (de pe Wikimedia Commons) și `og.jpg` (poza din previzualizarea linkului).
 - `icon.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest` – iconițe.
 - `robots.txt`, `sitemap.xml` – pentru Google.
 
 ## Cum modifici
 
-1. Editezi fișierele.
-2. `git add -A && git commit -m "ce ai schimbat" && git push`
-3. În 1–2 minute GitHub Pages publică singur varianta nouă.
+1. Editezi `index.html` (sau alte fișiere).
+2. `python build-en.py` – regenerează versiunea în engleză.
+3. `git add -A && git commit -m "ce ai schimbat" && git push`
+4. În 1–2 minute GitHub Pages publică singur varianta nouă.
 
 ## Rulare locală
 

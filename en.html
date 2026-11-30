@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<!-- GENERAT AUTOMAT din index.html de build-en.py – nu modifica aici,
+     modifică index.html și rulează: python build-en.py -->
+<html lang="en" data-lang="en">
+<!--
+=====================================================================
+  M&T APARTMENT · GHID RAPID DE MODIFICARE
+  Caută în fișier (Ctrl+F) semnul  ✏️  – la fiecare loc unde poți modifica ceva e o notiță.
+
+  1. PREȚUL „de la”      → în <script>, jos: PRET_DE_LA = 200  (se schimbă singur peste tot)
+                            + în <head>: descrierea din Google și datele pentru Google
+  2. WhatsApp            → în <script>, jos: WHATSAPP_NUMBER
+  3. Recenzii Airbnb     → notele sunt în secțiunea RECENZII; textele recenziilor în <script>, jos: REVIEWS
+  4. Pozele apartamentului → folderul "imagini" (lângă acest fișier). Numele folosite:
+        living.jpg  living-tv.jpg  living-intrare.jpg  canapea-extinsa.jpg
+        dormitor.jpg  dormitor-dulap.jpg  dormitor-detaliu.jpg
+        bucatarie.jpg  bucatarie-detaliu.jpg  baie.jpg
+     Site-ul folosește variantele .webp (mai ușoare). Ca să schimbi o poză: pune fișierul nou cu ACELAȘI nume
+     (poate fi și .jpg – site-ul îl găsește singur dacă ștergi varianta .webp veche).
+     og.jpg = poza care apare când trimiți linkul pe WhatsApp/Facebook (1200 x 630).
+  5. Pozele cu Turda     → vin de pe Wikimedia Commons (licențe libere). Autorii și licențele
+                            sunt în pagina referinte.html – NU o șterge (licențele cer menționarea autorilor).
+  6. Culori și fonturi   → la începutul <style>, în :root
+  7. Texte               → direct în HTML: <span lang="ro">română</span><span lang="en">English</span>
+  8. Adresa site-ului   → caută "andreijoldes.github.io/mt-apartment" (schimb-o dacă iei un domeniu .ro)
+=====================================================================
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.classList.add("js")</script>
+
+<!-- ✏️ Titlul din Google -->
+<title data-ro="Cazare Turda centru, lângă Salina Turda | M&amp;T Apartment">Turda Accommodation near Turda Salt Mine | M&amp;T Apartment</title>
+<!-- ✏️ Descrierea din Google -->
+<meta name="description" content="Private holiday apartment in central Turda, Romania, with its own entrance for up to 4 guests, 5 km from Turda Salt Mine. From 200 lei/night – book directly on WhatsApp." data-ro="Apartament în regim hotelier în centrul Turzii, cu intrare separată, pentru până la 4 persoane. La 5 km de Salina Turda. De la 200 lei/noapte – rezervă direct pe WhatsApp.">
+<link rel="canonical" href="https://andreijoldes.github.io/mt-apartment/en.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="M&amp;T Apartment – Feel at home in central Turda" data-ro="M&T Apartment – Ca acasă, în centrul Turzii">
+<meta property="og:description" content="Private apartment in central Turda, own entrance, up to 4 guests. From 200 lei/night." data-ro="Apartament privat în centrul Turzii, intrare separată, până la 4 persoane. De la 200 lei/noapte.">
+<meta property="og:url" content="https://andreijoldes.github.io/mt-apartment/en.html">
+<!-- ✏️ Poza din previzualizarea linkului (WhatsApp/Facebook) – adresa completă -->
+<meta property="og:image" content="https://andreijoldes.github.io/mt-apartment/imagini/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Livingul luminos al M&amp;T Apartment din Turda">
+<meta property="og:site_name" content="M&amp;T Apartment">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ro" href="https://andreijoldes.github.io/mt-apartment/">
+<link rel="alternate" hreflang="en" href="https://andreijoldes.github.io/mt-apartment/en.html">
+<link rel="alternate" hreflang="x-default" href="https://andreijoldes.github.io/mt-apartment/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#FBF7F1">
+<!-- Iconițe: icon.svg (tab-ul din browser), apple-touch-icon.png (iPhone), icon-192/512.png (Android) -->
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+
+<!-- Fonturi: Newsreader (titluri – elegant, cald, ca într-o revistă) + Manrope (text – curat, serios și prietenos).
+     Sunt găzduite pe site (folderul "fonturi"): se încarcă mai repede și nu trimit vizitatorii la Google (GDPR). -->
+<link rel="preload" as="image" href="imagini/living-800.webp" imagesrcset="imagini/living-480.webp 480w, imagini/living-800.webp 800w, imagini/living.webp 1392w" imagesizes="(min-width:980px) 450px, 72vw" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="fonturi/newsreader-normal-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonturi/manrope-normal-latin.woff2" crossorigin>
+
+<!-- Date pentru Google. ✏️ Schimbă aici dacă schimbi telefonul, e-mailul sau prețul -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LodgingBusiness","name":"M&T Apartment","description":"Apartament în regim hotelier în centrul orașului Turda, cu intrare separată, pentru până la 4 persoane.","image":["https://andreijoldes.github.io/mt-apartment/imagini/og.jpg","https://andreijoldes.github.io/mt-apartment/imagini/living.webp","https://andreijoldes.github.io/mt-apartment/imagini/dormitor.webp"],"url":"https://andreijoldes.github.io/mt-apartment/","numberOfRooms":2,"telephone":"+40773921726","email":"mt.central.apartament@gmail.com","priceRange":"de la 200 lei / noapte","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","bestRating":"5","reviewCount":"10"},"address":{"@type":"PostalAddress","addressLocality":"Turda","addressRegion":"Cluj","addressCountry":"RO"},"sameAs":["https://www.airbnb.co.uk/rooms/1744196983275146929"],"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Wi-Fi gratuit","value":true},{"@type":"LocationFeatureSpecification","name":"Bucătărie utilată","value":true},{"@type":"LocationFeatureSpecification","name":"Smart TV","value":true},{"@type":"LocationFeatureSpecification","name":"Mașină de spălat","value":true}]}
+</script>
+
+<style>
+/* Fonturile găzduite local (latin + latin-ext, pentru ă â î ș ț) */
+/* Manrope normal – latin-ext */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(fonturi/manrope-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Manrope normal – latin */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(fonturi/manrope-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Newsreader italic – latin-ext */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(fonturi/newsreader-italic-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Newsreader italic – latin */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(fonturi/newsreader-italic-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Newsreader normal – latin-ext */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(fonturi/newsreader-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Newsreader normal – latin */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(fonturi/newsreader-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* =====================================================================
+   1. CULORI ȘI FONTURI  (✏️) – culorile sunt luate din apartament:
+      pereții aurii din living, peretele mov din dormitor, canapeaua, perna teracota, lemnul de stejar
+   ===================================================================== */
+:root{
+  --cream:#FBF7F1;   /* fundalul principal – alb cald */
+  --oat:#F4ECE1;     /* fundal secundar – ovăz */
+  --linen:#EADFD0;   /* linii, casete */
+  --honey:#C8955A;   /* auriul pereților din living */
+  --clay:#AC5E44;    /* teracota pernei – butoanele principale (nuanță ajustată pentru contrast bun pe butoane) */
+  --clay-d:#934D36;
+  --mauve:#8C6F80;   /* movul peretelui din dormitor */
+  --sage:#7F8F6C;
+  --cocoa:#4B3428;   /* maro cald – titluri și secțiunile închise */
+  --ink:#3A2A21;     /* text principal */
+  --body:#5C4B41;
+  --muted:#76645A;   /* text secundar – destul de închis ca să se citească ușor */
+  --line:rgba(75,52,40,.13);
+  --line-d:rgba(251,247,241,.18);
+
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+
+  --ease:cubic-bezier(.16,1,.3,1);
+  --pad:clamp(1.25rem,4vw,3.5rem);
+  --r:22px;
+  --shadow:0 30px 60px -30px rgba(75,52,40,.35);
+}
+
+/* =====================================================================
+   2. BAZA
+   ===================================================================== */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:5.5rem;-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+body{margin:0;background:var(--cream);color:var(--body);font:400 1.06rem/1.7 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);color:var(--ink);font-weight:400;margin:0;line-height:1.06;letter-spacing:-.025em;font-optical-sizing:auto}
+h2{font-size:clamp(2.3rem,5.4vw,4.4rem)}
+h3{font-size:clamp(1.3rem,1.9vw,1.55rem);font-weight:400;letter-spacing:-.01em}
+em{font-style:italic}
+h1 em,h2 em{color:var(--clay)}
+p{margin:0 0 1rem;max-width:60ch}
+:focus-visible{outline:2px solid var(--clay);outline-offset:4px;border-radius:8px}
+::selection{background:var(--clay);color:#fff}
+.wrap{width:min(1280px,100% - 2*var(--pad));margin-inline:auto}
+section{position:relative;padding:clamp(4.5rem,11vw,9rem) 0}
+.kicker{display:inline-flex;align-items:center;gap:.75rem;font:600 .74rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:1.2rem}
+.kicker::before{content:"";width:28px;height:1px;background:var(--clay)}
+.sub{font-size:clamp(1.05rem,1.4vw,1.18rem);color:var(--muted)}
+.dark{background:var(--cocoa);color:rgba(251,247,241,.8)}
+.dark h2,.dark h3{color:var(--cream)}
+.dark h2 em{color:#E4B98A}
+.dark .kicker{color:rgba(251,247,241,.6)}
+.dark .kicker::before{background:#E4B98A}
+.dark .sub{color:rgba(251,247,241,.68)}
+
+/* Limba (✏️ nu modifica) */
+html[data-lang="ro"] [lang="en"]:not(html),html[data-lang="en"] [lang="ro"]:not(html){display:none!important}
+
+/* Cuvinte animate (nu modifica) */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .05em .14em;margin:0 -.05em -.14em}
+.wi{display:inline-block;}
+
+/* Butoane */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:3.3rem;padding:.85rem 1.7rem;border-radius:999px;border:1.5px solid var(--clay);background:var(--clay);color:#fff;font:600 .92rem var(--sans);letter-spacing:.01em;text-decoration:none;cursor:pointer;overflow:hidden;isolation:isolate;transition:color .45s var(--ease),border-color .45s,transform .45s var(--ease),box-shadow .45s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--clay-d);border-radius:inherit;transform:translateY(101%);transition:transform .55s var(--ease)}
+.btn:hover::before{transform:none}
+.btn:hover{box-shadow:0 14px 28px -14px rgba(180,101,74,.7)}
+.btn svg{width:1.2rem;height:1.2rem;flex:none}
+.btn.soft{background:#fff;color:var(--ink);border-color:var(--linen)}
+.btn.soft::before{background:var(--oat)}
+.btn.soft:hover{box-shadow:0 14px 28px -16px rgba(75,52,40,.35)}
+.btn.light{background:var(--cream);color:var(--cocoa);border-color:var(--cream)}
+.btn.light::before{background:#fff}
+.btn.ghost{background:transparent;color:var(--cream);border-color:rgba(251,247,241,.45)}
+.btn.ghost::before{background:rgba(251,247,241,.12)}
+.actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2rem}
+
+/* Casete pentru poze */
+.photo{position:relative;overflow:hidden;background:linear-gradient(135deg,#EFE3D3,#DCC8B0);display:grid;place-items:center;color:rgba(75,52,40,.55);font:600 .8rem var(--sans);text-align:center;padding:1rem}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* =====================================================================
+   3. ÎNCĂRCARE, PROGRES, CURSOR
+   ===================================================================== */
+.loader{display:none}
+.js .loader{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--oat);animation:loaderFail 0s 5s forwards}
+@keyframes loaderFail{to{visibility:hidden;opacity:0}}
+.loader-in{display:grid;justify-items:center;gap:1.4rem}
+.loader-logo{width:min(200px,44vw);fill:var(--cocoa);clip-path:inset(0 100% 0 0)}
+.loader-dots{display:flex;gap:.45rem}
+.loader-dots i{width:8px;height:8px;border-radius:50%;background:var(--clay);animation:dot 1s ease-in-out infinite}
+.loader-dots i:nth-child(2){animation-delay:.15s}.loader-dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-8px)}}
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:90;background:linear-gradient(90deg,var(--honey),var(--clay));transform:scaleX(0);transform-origin:left;pointer-events:none}
+.cursor-ring{display:none}
+@media (hover:hover) and (pointer:fine){
+  .has-cursor .cursor-ring{display:grid;place-items:center;position:fixed;top:0;left:0;z-index:150;pointer-events:none;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--clay);opacity:0;transition:width .45s var(--ease),height .45s var(--ease),margin .45s var(--ease),opacity .3s,background .3s}
+  .cursor-on .cursor-ring{opacity:.9}
+  .has-cursor .cursor-ring span{font:600 .72rem var(--sans);color:#fff;opacity:0;transition:opacity .2s}
+  .has-cursor .cursor-ring.hover{width:44px;height:44px;margin:-22px 0 0 -22px;opacity:.25}
+  .has-cursor .cursor-ring.view{width:88px;height:88px;margin:-44px 0 0 -44px;opacity:1}
+  .has-cursor .cursor-ring.view span{opacity:1}
+}
+
+/* =====================================================================
+   4. MENIUL DE SUS
+   ===================================================================== */
+.topbar{position:fixed;inset:0 0 auto;z-index:80;color:var(--ink);padding:calc(1rem + env(safe-area-inset-top,0px)) 0 1rem;transition:background .5s,padding .5s var(--ease),transform .6s var(--ease),box-shadow .5s}
+.topbar .wrap{display:flex;align-items:center;gap:1.5rem}
+.topbar .logo{display:block;flex:none}
+.topbar .logo svg{display:block;width:clamp(72px,8vw,92px);height:auto;fill:var(--cocoa)}
+.topbar nav{display:none;margin-inline:auto;gap:.3rem;padding:.35rem;border-radius:999px;background:rgba(255,255,255,.7);box-shadow:0 0 0 1px var(--line)}
+.topbar nav a{font:500 .88rem var(--sans);text-decoration:none;padding:.5rem 1rem;border-radius:999px;transition:background .3s,color .3s}
+.topbar nav a:hover{background:var(--oat)}
+.topbar .right{display:flex;align-items:center;gap:.5rem;margin-left:auto}
+.topbar.solid{background:rgba(251,248,244,.97);padding-block:calc(.6rem + env(safe-area-inset-top,0px)) .6rem;box-shadow:0 1px 0 var(--line)}
+.topbar.hide{transform:translateY(-105%)}
+.lang{display:flex;background:#fff;border-radius:999px;padding:3px;box-shadow:0 0 0 1px var(--line)}
+.lang button{font:600 .74rem var(--sans);min-width:2.5rem;min-height:2.1rem;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;transition:background .3s,color .3s}
+.lang button[aria-pressed="true"]{background:var(--cocoa);color:var(--cream)}
+.top-cta{display:none;min-height:2.8rem;padding:.5rem 1.3rem;font-size:.88rem}
+.burger{width:2.9rem;height:2.9rem;border-radius:50%;border:0;background:#fff;box-shadow:0 0 0 1px var(--line);color:var(--ink);cursor:pointer;display:grid;place-content:center;gap:5px}
+.burger i{display:block;width:16px;height:1.5px;background:currentColor;transition:transform .5s var(--ease)}
+.menu-open .burger i:first-child{transform:translateY(3.25px) rotate(45deg)}
+.menu-open .burger i:last-child{transform:translateY(-3.25px) rotate(-45deg)}
+@media (min-width:700px){.top-cta{display:inline-flex}}
+@media (min-width:1100px){.topbar nav{display:flex}.burger{display:none}.topbar .right{margin-left:0}}
+.menu{position:fixed;inset:0;z-index:79;background:var(--oat);display:flex;flex-direction:column;padding:7rem var(--pad) calc(2rem + env(safe-area-inset-bottom,0px));clip-path:circle(0% at calc(100% - 3rem) 2.5rem);transition:clip-path .9s var(--ease);visibility:hidden}
+.menu-open .menu{clip-path:circle(150% at calc(100% - 3rem) 2.5rem);visibility:visible}
+.menu-open .topbar{background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.menu a.big{display:block;font:400 clamp(2.4rem,10vw,4rem)/1.15 var(--serif);color:var(--ink);text-decoration:none;letter-spacing:-.02em;opacity:0;transform:translateY(30px);transition:opacity .5s,transform .8s var(--ease)}
+.menu a.big em{color:var(--clay)}
+.menu-open .menu a.big{opacity:1;transform:none}
+.menu-open .menu a.big:nth-child(2){transition-delay:.05s}.menu-open .menu a.big:nth-child(3){transition-delay:.1s}.menu-open .menu a.big:nth-child(4){transition-delay:.15s}.menu-open .menu a.big:nth-child(5){transition-delay:.2s}.menu-open .menu a.big:nth-child(6){transition-delay:.25s}
+.menu .m-foot{margin-top:auto;padding-top:1.5rem;border-top:1px solid var(--line);font:500 .9rem/1.9 var(--sans);color:var(--muted)}
+
+/* =====================================================================
+   5. HERO – text + colaj cu pozele voastre
+   ===================================================================== */
+.hero{padding:calc(6.5rem + env(safe-area-inset-top,0px)) 0 clamp(3rem,6vw,5rem);overflow:hidden;background:radial-gradient(80% 60% at 85% 20%,rgba(200,149,90,.12),transparent 70%),var(--cream)}
+.hero-grid{display:grid;gap:clamp(2.5rem,5vw,4rem);align-items:center}
+.hero .tag{display:inline-flex;align-items:center;gap:.6rem;padding:.45rem 1rem .45rem .5rem;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line);font:500 .86rem var(--sans);color:var(--body)}
+.hero .tag b{display:inline-grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--oat)}
+.hero .tag b svg{width:15px;height:15px;stroke:var(--clay);fill:none;stroke-width:2}
+.hero h1{font-size:clamp(3rem,8vw,6.6rem);line-height:.98;letter-spacing:-.035em;margin-top:1.3rem}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.hero h1 .ln>span{display:block}
+.hero .lead{font-size:clamp(1.08rem,1.5vw,1.25rem);color:var(--body);max-width:44ch;margin:1.5rem 0 0}
+.hero-facts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.6rem;padding:0;list-style:none}
+.hero-facts li{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem .95rem;border-radius:999px;background:transparent;box-shadow:0 0 0 1px var(--line);font:500 .86rem var(--sans);color:var(--ink)}
+.hero-facts svg{width:18px;height:18px;stroke:var(--clay);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.collage{position:relative;aspect-ratio:1/1.02;max-width:620px;justify-self:center;width:100%}
+.collage .c1{position:absolute;right:0;top:0;width:72%;height:86%;border-radius:200px 200px var(--r) var(--r);box-shadow:var(--shadow)}
+.collage .c2{position:absolute;left:0;bottom:0;width:46%;height:52%;border-radius:var(--r);border:8px solid var(--cream);box-shadow:var(--shadow)}
+.badge{position:absolute;display:flex;align-items:center;gap:.8rem;padding:.85rem 1.1rem;border-radius:20px;background:#fff;box-shadow:0 20px 40px -20px rgba(75,52,40,.45);font:500 .82rem/1.35 var(--sans);color:var(--muted)}
+.badge b{display:block;font:400 1.5rem/1 var(--serif);color:var(--ink)}
+.badge .ic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--oat);flex:none}
+.badge .ic svg{width:22px;height:22px;stroke:var(--clay);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.badge.b1{right:-2%;bottom:8%}
+.badge.b2{left:4%;top:8%}
+.badge.b2 .stars{color:var(--honey);letter-spacing:.1em}
+@media (min-width:980px){.hero{padding-top:8rem;min-height:100vh;min-height:100svh;display:flex;align-items:center}.hero-grid{grid-template-columns:1.05fr 1fr}.badge.b1{right:-6%}}
+
+/* Banda care curge */
+.marquee{background:var(--cocoa);color:var(--cream);padding:1.15rem 0;overflow:hidden;white-space:nowrap}
+.marquee-track{display:inline-flex;}
+.marquee .mq{display:inline-flex;align-items:center;gap:2rem;padding-right:2rem;font:400 clamp(1.4rem,2.6vw,2rem)/1 var(--serif);font-style:italic}
+.marquee .mq i{font-style:normal;color:var(--honey);font-size:.7em}
+.marquee-track{animation:mq 38s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* =====================================================================
+   6. APARTAMENTUL (manifest + cifre)
+   ===================================================================== */
+.intro .manifest{font:300 clamp(1.8rem,4vw,3.4rem)/1.2 var(--serif);letter-spacing:-.02em;color:var(--ink);max-width:24ch;margin:0}
+.intro .manifest em{color:var(--clay)}
+.intro-grid{display:grid;gap:clamp(3rem,6vw,5.5rem);margin-top:clamp(3rem,6vw,5rem);align-items:center}
+.intro-photos{display:grid;grid-template-columns:1.15fr 1fr;gap:1rem;align-items:start}
+.intro-photos .photo{border-radius:var(--r);aspect-ratio:3/4}
+.intro-photos .photo:last-child{margin-top:22%}
+.stats{list-style:none;padding:0;margin:2.2rem 0 0;display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.stats li{padding:1.3rem 1.3rem 1.2rem;border-radius:18px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+
+.stats b{display:block;font:400 clamp(2.4rem,4.4vw,3.4rem)/1 var(--serif);letter-spacing:-.03em;color:var(--ink)}
+.stats small{display:block;margin-top:.45rem;font:500 .85rem/1.35 var(--sans);color:var(--body)}
+@media (min-width:960px){.intro-grid{grid-template-columns:1fr 1fr}}
+
+/* =====================================================================
+   7. CAMERELE – orizontal pe calculator, swipe pe telefon
+   ===================================================================== */
+.rooms{padding:0;background:var(--oat)}
+.rooms-pin{padding:clamp(4.5rem,10vw,6.5rem) 0 clamp(3rem,6vw,4.5rem);overflow:hidden}
+.rooms-head{display:grid;gap:1rem;margin-bottom:clamp(2rem,4vw,3rem)}
+.rooms-head .hint{display:inline-flex;align-items:center;gap:.6rem;font:600 .85rem var(--sans);color:var(--muted)}
+.rooms-head .hint::after{content:"→";animation:nudge 1.6s var(--ease) infinite}
+@keyframes nudge{50%{transform:translateX(7px)}}
+.rooms-track{display:flex;gap:clamp(1rem,2.5vw,2rem);padding-inline:var(--pad);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rooms-track::-webkit-scrollbar{display:none}
+.room{flex:none;width:min(82vw,440px);scroll-snap-align:center;background:#fff;border-radius:var(--r);padding:.7rem .7rem 1.5rem;box-shadow:0 20px 50px -35px rgba(75,52,40,.45)}
+.room .photo{aspect-ratio:4/5;border-radius:20px}
+
+.room-txt{padding:1.3rem .9rem 0}
+.room-tag{display:block;font:600 .72rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem}
+.room h3{font-size:clamp(1.45rem,2.2vw,1.8rem);font-weight:400}
+.room p{margin:.5rem 0 0;font-size:.98rem;color:var(--body)}
+@media (min-width:960px){
+  .rooms-pin{height:100vh;min-height:700px;display:flex;flex-direction:column;justify-content:center;padding-block:6rem 2.5rem}
+  .rooms-head{grid-template-columns:1fr auto;align-items:end}
+  .rooms-track{align-items:stretch;padding-left:calc((100vw - min(1280px,100vw - 2*var(--pad)))/2)}
+  .anim .rooms-track{overflow:visible;scroll-snap-type:none}
+  .room{width:auto;display:flex;gap:1.4rem;padding:.8rem 1.6rem .8rem .8rem;align-items:flex-end}
+  .room .photo{width:min(26vw,380px);height:min(58vh,520px);aspect-ratio:auto}
+  .room-txt{width:min(19vw,260px);padding:0 0 1rem}
+  .room:last-child{margin-right:calc((100vw - min(1280px,100vw - 2*var(--pad)))/2)}
+}
+
+/* =====================================================================
+   8. GALERIE + fereastra mare
+   ===================================================================== */
+.gal-head{display:grid;gap:1rem;align-items:end}
+@media (min-width:900px){.gal-head{grid-template-columns:1fr auto}}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(190px,52vw,300px);gap:clamp(.6rem,1.2vw,1rem);margin-top:clamp(2.5rem,5vw,3.5rem)}
+.gallery figure{margin:0;position:relative;border-radius:22px;overflow:hidden}
+.gallery .photo{position:absolute;inset:0;cursor:zoom-in}
+.gallery .photo img{transition:transform 1.3s var(--ease)}
+.gallery figure:hover .photo img{transform:scale(1.06)}
+.gallery figcaption{position:absolute;left:.8rem;bottom:.8rem;z-index:2;font:600 .78rem var(--sans);color:var(--ink);padding:.4rem .85rem;border-radius:999px;background:rgba(251,247,241,.9);pointer-events:none}
+.gallery .big{grid-column:span 2;grid-row:span 2}
+@media (min-width:860px){.gallery{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(220px,21vw,330px)}}
+.lb{position:fixed;inset:0;z-index:170;display:grid;place-items:center;background:rgba(43,30,23,.94);opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+.lb.open{opacity:1;visibility:visible}
+.lb img{max-width:90vw;max-height:80vh;border-radius:18px;box-shadow:0 40px 100px rgba(0,0,0,.5);transform:scale(.95);transition:transform .7s var(--ease),opacity .3s}
+.lb.open img{transform:none}
+.lb button{position:absolute;width:3.3rem;height:3.3rem;border-radius:50%;border:0;background:rgba(251,247,241,.14);color:#fff;font:400 1.3rem/1 var(--sans);cursor:pointer;display:grid;place-items:center;transition:background .25s}
+.lb button:hover{background:rgba(251,247,241,.28)}
+.lb .x{top:calc(1.2rem + env(safe-area-inset-top,0px));right:1.2rem}
+.lb .prev{left:1.2rem;top:50%;transform:translateY(-50%)}
+.lb .next{right:1.2rem;top:50%;transform:translateY(-50%)}
+.lb .cap{position:absolute;left:0;right:0;bottom:calc(1.5rem + env(safe-area-inset-bottom,0px));text-align:center;font:500 .88rem var(--sans);color:rgba(255,255,255,.85)}
+@media (max-width:700px){.lb .prev,.lb .next{top:auto;bottom:calc(4rem + env(safe-area-inset-bottom,0px));transform:none}}
+
+/* =====================================================================
+   9. DOTĂRI
+   ===================================================================== */
+.amen-head{display:grid;gap:1.2rem;align-items:end;margin-bottom:clamp(2.2rem,4vw,3.2rem)}
+@media (min-width:960px){.amen-head{grid-template-columns:1.2fr 1fr}}
+.amen-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:.8rem}
+.amen-list li{display:flex;align-items:center;gap:1rem;padding:1.15rem 1.2rem;border-radius:22px;background:rgba(251,247,241,.06);border:1px solid var(--line-d);color:var(--cream);font:500 1rem var(--sans);transition:background .4s,transform .5s var(--ease)}
+.amen-list li:hover{background:rgba(251,247,241,.12);transform:translateY(-3px)}
+.amen-list .ic{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:rgba(228,185,138,.16)}
+.amen-list svg{width:24px;height:24px;stroke:#E4B98A;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* =====================================================================
+   10. DESCOPERĂ TURDA
+   ===================================================================== */
+.turda{background:var(--cream)}
+.t-grid{display:grid;gap:1.2rem;margin-top:clamp(2.5rem,5vw,3.5rem)}
+.spot{position:relative;display:flex;flex-direction:column;border-radius:var(--r);overflow:hidden;background:#fff;box-shadow:0 24px 50px -36px rgba(75,52,40,.5);transition:transform .6s var(--ease),box-shadow .6s}
+.spot:hover{transform:translateY(-6px);box-shadow:0 34px 60px -34px rgba(75,52,40,.5)}
+.spot .pic{position:relative;aspect-ratio:16/10;overflow:hidden}
+.spot .pic .art{position:absolute;inset:0}
+.spot .pic .art svg{position:absolute;inset:auto 0 0;width:100%;height:80%}
+.spot .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.spot:hover .pic img{transform:scale(1.06)}
+.spot .dist{position:absolute;top:1rem;left:1rem;z-index:2;padding:.4rem .85rem;border-radius:999px;background:rgba(251,247,241,.94);font:600 .8rem var(--sans);color:var(--ink)}
+.spot .body{padding:1.5rem 1.5rem 1.7rem;display:flex;flex-direction:column;gap:.7rem;flex:1}
+.spot .body p{margin:0;font-size:.98rem}
+.pcred{margin-top:auto!important;padding-top:.6rem;font:500 .76rem/1.5 var(--sans)!important;color:var(--muted)}
+.pcred a{color:var(--clay)}
+.todo{list-style:none;margin:.3rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
+.todo li{padding:.35rem .75rem;border-radius:999px;background:var(--oat);font:500 .8rem var(--sans);color:var(--ink)}
+.spot:nth-child(1) .art{background:linear-gradient(170deg,#9b7357,#4B3428)}
+.spot:nth-child(2) .art{background:linear-gradient(170deg,#8a7563,#3f2e25)}
+.spot:nth-child(3) .art{background:linear-gradient(170deg,#c19a72,#7a5236)}
+.spot:nth-child(4) .art{background:linear-gradient(170deg,#b08d6c,#5a3f2f)}
+@media (min-width:760px){.t-grid{grid-template-columns:1fr 1fr}}
+@media (min-width:1180px){.t-grid{grid-template-columns:1.25fr 1fr 1fr}.spot:first-child{grid-row:span 2}.spot:first-child .pic{aspect-ratio:auto;flex:1;min-height:340px}.spot:first-child .body{flex:none}.spot:nth-child(4){grid-column:span 2}.spot:nth-child(4) .pic{aspect-ratio:21/8}}
+.more{display:grid;gap:.8rem;margin-top:1.2rem}
+.more>div{display:flex;gap:1rem;align-items:flex-start;padding:1.2rem 1.3rem;border-radius:22px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.more b{margin-bottom:.15rem}
+.more .ic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--oat)}
+.more .ic svg{width:22px;height:22px;stroke:var(--clay);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.more b{display:block;font:600 1rem var(--sans);color:var(--ink)}
+.more span.t{font-size:.94rem;color:var(--body)}
+@media (min-width:760px){.more{grid-template-columns:repeat(3,1fr)}}
+.around{display:grid;gap:2rem;margin-top:clamp(3.5rem,7vw,5rem);align-items:center}
+.map{position:relative;border-radius:var(--r);overflow:hidden;min-height:360px;background:var(--oat);box-shadow:var(--shadow)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:sepia(.25) saturate(.85)}
+/* Harta se încarcă doar la click: pagina e mai rapidă și Google nu pune cookie-uri până nu vrea vizitatorul */
+.map-load{position:absolute;inset:0;width:100%;border:0;cursor:pointer;display:grid;place-content:center;justify-items:center;gap:.7rem;padding:1.5rem;text-align:center;color:var(--ink);font:600 1.05rem var(--sans);background:radial-gradient(circle at 50% 42%,rgba(172,94,68,.14),transparent 50%),repeating-linear-gradient(0deg,transparent 0 46px,rgba(75,52,40,.07) 46px 48px),repeating-linear-gradient(90deg,transparent 0 46px,rgba(75,52,40,.07) 46px 48px),var(--oat)}
+.map-load .pin{width:66px;height:66px;border-radius:50%;background:var(--clay);display:grid;place-items:center;box-shadow:0 16px 30px -12px rgba(172,94,68,.75);transition:transform .5s var(--ease)}
+.map-load .pin svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:1.8}
+.map-load:hover .pin{transform:translateY(-5px)}
+.map-load small{font:500 .82rem var(--sans);color:var(--muted)}
+.chips{list-style:none;margin:1.2rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.chips li{border-radius:999px;padding:.5rem 1rem;font:500 .88rem var(--sans);color:var(--ink);background:#fff;box-shadow:0 0 0 1px var(--line)}
+.credit{margin-top:1.4rem;font-size:.85rem;color:var(--muted)}
+.credit a{color:var(--clay)}
+@media (min-width:960px){.around{grid-template-columns:1fr 1.15fr;gap:4rem}.map{min-height:440px}}
+
+/* =====================================================================
+   11. RECENZII
+   ===================================================================== */
+.reviews{background:var(--oat);overflow:hidden}
+.rv-grid{display:grid;gap:1.2rem;margin:clamp(2.2rem,4vw,3rem) 0 1.4rem}
+.rv-score{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.6rem;padding:clamp(1.8rem,3vw,2.6rem);border-radius:var(--r);background:#fff;box-shadow:0 0 0 1px var(--line)}
+.rv-score .num{font:300 clamp(4.5rem,9vw,6.5rem)/1 var(--serif);letter-spacing:-.04em;color:var(--ink)}
+.rv-score .fav{font:600 .78rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--clay)}
+.rv-score p{margin:.4rem 0 .8rem;color:var(--body);font-size:.95rem}
+.rv-cats{padding:clamp(1.6rem,3vw,2.4rem);border-radius:var(--r);background:#fff;box-shadow:0 0 0 1px var(--line)}
+.bars{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+.bars li{display:grid;grid-template-columns:minmax(0,10rem) 1fr 2.4rem;align-items:center;gap:1rem;font:500 .95rem var(--sans);color:var(--ink)}
+.bars i{position:relative;height:6px;border-radius:9px;background:var(--oat);overflow:hidden}
+.bars i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--v);background:var(--cocoa);border-radius:inherit}
+.bars b{font:400 1.1rem var(--serif);text-align:right}
+.themes{margin-top:1.8rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+.themes .lbl{display:block;font:600 .72rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.8rem}
+.themes div{display:flex;flex-wrap:wrap;gap:.5rem}
+.th{padding:.45rem .9rem;border-radius:999px;background:var(--oat);font:600 .85rem var(--sans);color:var(--ink)}
+.th small{margin-left:.25rem;color:var(--muted);font-weight:600}
+@media (max-width:520px){.bars li{grid-template-columns:7.5rem 1fr 2.2rem;gap:.7rem;font-size:.88rem}}
+@media (min-width:900px){.rv-grid{grid-template-columns:.8fr 1.2fr}}
+.rating{display:flex;align-items:center;gap:1rem;padding:1rem 1.4rem;border-radius:22px;background:#fff}
+.rating .num{font:400 clamp(3rem,6vw,4.4rem)/.9 var(--serif);color:var(--ink)}
+.rating .meta{font:500 .85rem/1.6 var(--sans);color:var(--muted)}
+.stars{color:var(--honey);letter-spacing:.12em}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:min(86%,400px);gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:1rem}
+.track::-webkit-scrollbar{display:none}
+.rv{scroll-snap-align:start;background:#fff;border-radius:var(--r);padding:1.8rem;display:flex;flex-direction:column;gap:1rem;min-width:0}
+.rv p{margin:0;font:400 1.15rem/1.5 var(--serif);color:var(--ink)}
+.rv .who{margin-top:auto;display:flex;align-items:center;gap:.8rem;padding-top:1rem;border-top:1px solid var(--line)}
+.rv .av{width:42px;height:42px;border-radius:50%;background:var(--clay);color:#fff;display:grid;place-items:center;font:600 1rem var(--sans)}
+.rv .who b{display:block;font:600 .92rem var(--sans);color:var(--ink)}
+.rv .who small{font:500 .8rem var(--sans);color:var(--muted)}
+.rv-nav{display:flex;align-items:center;gap:.5rem;margin-top:1.4rem}
+.rv-nav button{width:3.1rem;height:3.1rem;border-radius:50%;border:0;background:#fff;color:var(--ink);font:500 1.1rem var(--sans);cursor:pointer;box-shadow:0 0 0 1px var(--line)}
+.rv-nav button:hover{background:var(--cocoa);color:#fff}
+
+/* =====================================================================
+   12. REZERVARE
+   ===================================================================== */
+.book{overflow:hidden}
+.book::before{content:"";position:absolute;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(200,149,90,.22),transparent 65%);left:-260px;top:-260px;pointer-events:none}
+.book-grid{position:relative;z-index:1;display:grid;gap:clamp(3rem,6vw,5rem);align-items:center}
+.big-price{display:flex;align-items:flex-end;gap:.9rem;margin:1.4rem 0 1.4rem;color:var(--cream)}
+.big-price b{font:300 clamp(5.5rem,15vw,11rem)/.82 var(--serif);letter-spacing:-.05em}
+.big-price span{font:500 .95rem/1.5 var(--sans);color:rgba(251,247,241,.7);padding-bottom:.6rem}
+.perks{list-style:none;margin:1.8rem 0 0;padding:0;display:grid;gap:.7rem}
+.perks li{display:flex;gap:.8rem;align-items:center;color:rgba(251,247,241,.88)}
+.perks li::before{content:"✓";flex:none;display:grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;background:rgba(228,185,138,.2);color:#E4B98A;font:700 .8rem var(--sans)}
+.card{background:var(--cream);color:var(--body);border-radius:32px;padding:clamp(1.4rem,3vw,2.2rem);box-shadow:0 50px 100px -40px rgba(0,0,0,.55)}
+.card h3{font-size:clamp(1.6rem,2.4vw,2rem);font-weight:400;margin-bottom:1.3rem}
+.fields{display:grid;grid-template-columns:1fr 1fr;border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--line);overflow:hidden}
+.field{display:flex;flex-direction:column;gap:.15rem;padding:.85rem 1rem;min-width:0}
+.field+.field{border-left:1px solid var(--line)}
+.field.full{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);flex-direction:row;align-items:center;justify-content:space-between}
+.field label,.field .lbl{font:600 .74rem var(--sans);color:var(--muted)}
+.field input{border:0;background:transparent;font:600 1rem var(--sans);color:var(--ink);padding:.15rem 0;min-width:0;width:100%;color-scheme:light;cursor:pointer}
+.field input:focus{outline:none}
+.field:focus-within{background:var(--oat)}
+.stepper{display:flex;align-items:center;gap:.8rem}
+.stepper button{width:2.4rem;height:2.4rem;border-radius:50%;border:0;background:var(--oat);color:var(--ink);font:500 1.2rem/1 var(--sans);cursor:pointer}
+.stepper button:hover{background:var(--linen)}
+.stepper button:disabled{opacity:.35;cursor:not-allowed}
+.stepper output{font:600 1.05rem var(--sans);color:var(--ink);min-width:1.2rem;text-align:center}
+.sum{margin:1.3rem 0;display:grid;gap:.55rem;font:500 .95rem var(--sans)}
+.sum div{display:flex;justify-content:space-between;gap:1rem}
+.sum .tot{padding-top:.8rem;border-top:1px dashed var(--linen);font-weight:600;color:var(--ink)}
+.sum .tot b{font:400 1.45rem var(--serif)}
+.sum .warn{color:var(--clay-d)}
+.card .btn{width:100%}
+.card .note{margin:.9rem 0 0;font:500 .8rem/1.6 var(--sans);color:var(--muted);text-align:center;max-width:none}
+.card .alt{display:flex;justify-content:center;gap:1.2rem;margin-top:.9rem;font:600 .88rem var(--sans)}
+.card .alt a{color:var(--clay);text-decoration:none}
+@media (min-width:960px){.book-grid{grid-template-columns:1fr minmax(380px,450px)}}
+
+/* =====================================================================
+   13. ÎNTREBĂRI
+   ===================================================================== */
+.faq-grid{display:grid;gap:2.5rem}
+@media (min-width:960px){.faq-grid{grid-template-columns:1fr 1.35fr;gap:5rem}.faq-grid .head{position:sticky;top:7rem;align-self:start}}
+.faq{display:grid;gap:.6rem}
+.faq details{border-radius:18px;background:#fff;box-shadow:0 0 0 1px var(--line);transition:background .3s}
+.faq details[open]{background:#fff;box-shadow:0 0 0 1px var(--line),0 20px 40px -30px rgba(75,52,40,.4)}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1.2rem;padding:1.25rem 1.4rem;font:400 clamp(1.1rem,1.8vw,1.3rem)/1.3 var(--serif);color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;position:relative;width:2.3rem;height:2.3rem;border-radius:50%;background:var(--oat);transition:background .3s,transform .5s var(--ease)}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;background:var(--ink);transform:translate(-50%,-50%)}
+.faq summary i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .4s var(--ease)}
+.faq details[open] summary i{background:var(--clay);transform:rotate(180deg)}
+.faq details[open] summary i::before,.faq details[open] summary i::after{background:#fff}
+.faq details[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
+.faq details p{margin:0;padding:0 1.4rem 1.4rem;color:var(--body)}
+
+/* =====================================================================
+   14. CONTACT + SUBSOL
+   ===================================================================== */
+.contact{background:var(--oat)}
+.contact-title{font-size:clamp(2.8rem,8vw,6.6rem);letter-spacing:-.04em;line-height:1}
+.contact-grid{display:grid;gap:1rem;margin-top:clamp(2.5rem,5vw,3.5rem)}
+.c-card{display:flex;flex-direction:column;gap:.6rem;padding:1.6rem;border-radius:var(--r);background:#fff;transition:transform .5s var(--ease),box-shadow .5s}
+.c-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.c-card .k{font:600 .8rem var(--sans);color:var(--muted)}
+.c-card .v{font:400 clamp(1.5rem,2.6vw,2rem)/1.2 var(--serif);color:var(--ink);text-decoration:none;word-break:break-word}
+.c-card .v.mail{font-size:clamp(1.05rem,1.6vw,1.25rem);font-family:var(--sans);font-weight:600}
+.c-card .links{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:auto;padding-top:.6rem}
+.c-card .btn{min-height:2.8rem;padding:.5rem 1.2rem;font-size:.88rem}
+@media (min-width:860px){.contact-grid{grid-template-columns:repeat(3,1fr)}}
+footer{background:var(--cocoa);color:rgba(251,247,241,.65);padding:clamp(3.5rem,7vw,5rem) 0 calc(6.5rem + env(safe-area-inset-bottom,0px));font:400 .95rem/1.8 var(--sans);overflow:hidden}
+footer .f-top{display:grid;gap:2rem;padding-bottom:2.5rem;border-bottom:1px solid var(--line-d)}
+footer h3{margin:0 0 .6rem;font:600 .8rem/1.5 var(--sans);letter-spacing:normal;color:#E4B98A}
+footer a{color:var(--cream);text-decoration:none}
+footer a:hover{color:#E4B98A}
+footer .f-list{display:grid}
+footer .f-big{display:block;margin:clamp(2.5rem,5vw,3.5rem) auto 0;width:min(100%,720px);height:auto;fill:var(--cream);opacity:.92}
+footer .f-bot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-top:2rem;font-size:.85rem}
+footer .f-btns{display:flex;flex-wrap:wrap;gap:.5rem}
+footer .pill{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem 1rem;border-radius:999px;background:rgba(251,247,241,.1);color:var(--cream);font:600 .82rem var(--sans);border:0;cursor:pointer;text-decoration:none}
+footer .pill:hover{background:rgba(251,247,241,.2);color:var(--cream)}
+@media (min-width:860px){footer .f-top{grid-template-columns:1.5fr 1fr 1fr 1fr}footer{padding-bottom:3rem}}
+
+/* Bara de rezervare care plutește */
+.mbar{position:fixed;left:.7rem;right:.7rem;bottom:calc(.7rem + env(safe-area-inset-bottom,0px));z-index:70;display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.5rem .5rem .5rem 1.3rem;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line),0 20px 40px -18px rgba(75,52,40,.5);transform:translateY(160%);transition:transform .7s var(--ease)}
+.mbar.show{transform:none}
+.mbar .p{font:500 .76rem/1.3 var(--sans);color:var(--muted)}
+.mbar .p b{display:block;font:400 1.35rem/1 var(--serif);color:var(--ink)}
+.mbar .b{display:flex;gap:.4rem}
+.mbar .btn{min-height:2.9rem;padding:.5rem 1.3rem;font-size:.9rem}
+.mbar .wa{width:2.9rem;padding:0;background:#25D366;border-color:#25D366}
+.mbar .wa::before{background:#1fb457}
+@media (min-width:860px){.mbar{left:auto;right:1.4rem;bottom:1.4rem;padding-left:1.5rem}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .js .loader{display:none}
+}
+</style>
+</head>
+
+<body id="top">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.5-.7-2.4-1.3-3.4-2.9-.3-.5.3-.5.8-1.5.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.7.7-1 1.5-1 2.4.1 1 .5 2 1.2 2.8 1.5 2 3.2 3.1 5.3 3.8.8.3 1.6.2 2.1.1.7-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.5-.3Z"/></symbol>
+  <!-- Logo M&T Apartment (fișierul tău SVG, nemodificat) -->
+  <symbol id="logo" viewBox="0 0 880 470">
+<g>
+	<path d="M565,305.6c20.4,27.5,55,43.9,85,21c3-1.9,7.9-7.1,10-10c-4.7,2.7-13.8,2.3-18,4c-23,0.7-43.9-18-58-35
+		c-1.1-1.2,8.2-13,9-14c16.7-25.2,18.1-60.4,17-90c0.1,0.2-26.1-0.6-17,1c26.7,18.2,8.7,80.3-12,99C549.3,231,365.2,86.8,453.6,35.9
+		c4.2-2.4,8.9-4.2,13.7-4.9c47.5-7.2,88.6,47.6,54.7,88.6c22.9-13,27.5-46,13-67c-25.2-29.1-72.5-31-103-10
+		c-39.6,30.8-19.5,86.7,8,119c-37.3,13.7-79.8,41.3-85,83C352.1,353.6,499,366.6,565,305.6z M396,196.6c9.6-15.9,28.9-27.2,46-33
+		c28.2,34.7,89.8,105.4,120,139c-11.4,10.5-28,19.9-43,23.6c-1.3,0.3-2.6,0.7-3.8,1.1C437.8,354.3,353.2,275.4,396,196.6z"/>
+	<g>
+		<path d="M64.2,33.2v292.2h29.6v7.8H27.6v-7.8H56V41H25.6v-7.8H64.2z M171.4,337.2L60.2,33.2h38.4l92.6,250.2l86.6-250.2h8.4
+			l-105,304H171.4z M350,33.2V41h-28v284.4h28v7.8h-98.2v-7.8H284V33.2H350z"/>
+	</g>
+	<g>
+		<path d="M844.3,90.2c2.9-0.1,6.3-0.1,10.1-0.1V35.2H609.6v54.6c3.5,0,6.9,0,10.4,0c1.5-9.6,4.1-17.9,7.8-24.7
+			c3.9-7.1,9.4-12.6,16.7-16.4c7.3-3.8,16.8-5.7,28.5-5.7h40v284.4h-44v7.8h126v-7.8h-44V43h40c11.7,0,21.2,1.9,28.5,5.7
+			c7.3,3.8,12.9,9.3,16.8,16.4C840.1,72.1,842.8,80.4,844.3,90.2z"/>
+	</g>
+</g>
+<g>
+	<path d="M22,421.4l25.6-56h5.8l25.6,56h-6.2l-23.5-52.6h2.4l-23.5,52.6H22z M32,406.5l1.8-4.8h32.6l1.8,4.8H32z"/>
+	<path d="M128.3,421.4v-56h21c4.7,0,8.8,0.8,12.2,2.3c3.4,1.5,6,3.7,7.9,6.6c1.8,2.9,2.8,6.3,2.8,10.4c0,3.9-0.9,7.3-2.8,10.2
+		c-1.8,2.9-4.5,5.1-7.9,6.6c-3.4,1.5-7.5,2.3-12.2,2.3h-17.7l2.6-2.8v20.5H128.3z M134.2,401.4l-2.6-2.9h17.5
+		c5.6,0,9.9-1.2,12.8-3.6c2.9-2.4,4.4-5.9,4.4-10.3c0-4.5-1.5-7.9-4.4-10.4c-2.9-2.5-7.2-3.7-12.8-3.7h-17.5l2.6-2.8V401.4z"/>
+	<path d="M213.2,421.4l25.6-56h5.8l25.6,56H264l-23.5-52.6h2.4l-23.5,52.6H213.2z M223.2,406.5l1.8-4.8h32.6l1.8,4.8H223.2z"/>
+	<path d="M319.5,421.4v-56h21c4.7,0,8.8,0.8,12.2,2.3c3.4,1.5,6,3.7,7.9,6.6c1.8,2.9,2.8,6.3,2.8,10.4c0,3.9-0.9,7.3-2.8,10.2
+		c-1.8,2.9-4.5,5-7.9,6.6c-3.4,1.5-7.5,2.3-12.2,2.3h-17.7l2.6-2.7v20.5H319.5z M325.4,401.4l-2.6-2.8h17.5c5.6,0,9.9-1.2,12.8-3.7
+		c2.9-2.5,4.4-5.9,4.4-10.3c0-4.5-1.5-7.9-4.4-10.4c-2.9-2.5-7.2-3.7-12.8-3.7h-17.5l2.6-2.8V401.4z M357.7,421.4l-14.4-20.3h6.4
+		l14.5,20.3H357.7z"/>
+	<path d="M427.4,421.4v-50.9h-19.7v-5.1H453v5.1h-19.7v50.9H427.4z"/>
+	<path d="M502.4,421.4v-56h4.9l25.6,43.7h-2.6l25.4-43.7h4.9v56h-5.7v-47.1h1.4l-23.4,40h-2.8l-23.5-40h1.5v47.1H502.4z"/>
+	<path d="M624.8,416.3h33.7v5.1h-39.6v-56h38.4v5.1h-32.5V416.3z M624.1,390.5h29.6v5h-29.6V390.5z"/>
+	<path d="M712.4,421.4v-56h4.9l38.6,48.6h-2.6v-48.6h5.8v56h-4.9l-38.6-48.6h2.6v48.6H712.4z"/>
+	<path d="M828.3,421.4v-50.9h-19.7v-5.1h45.3v5.1h-19.7v50.9H828.3z"/>
+</g>
+  </symbol>
+  <symbol id="i-people" viewBox="0 0 32 32"><circle cx="11" cy="11" r="4"/><circle cx="23" cy="12" r="3"/><path d="M3 27c0-5 3.5-8 8-8s8 3 8 8M20 20c4-1 9 1 9 7"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 32 32"><path d="M3 25V8M3 20h26v5M29 20v-4a4 4 0 0 0-4-4H13v8"/><circle cx="8" cy="15" r="2.5"/></symbol>
+  <symbol id="i-sofa" viewBox="0 0 32 32"><path d="M6 15v-3a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v3M4 15a2 2 0 0 1 2 2v3h20v-3a2 2 0 1 1 4 0v6H2v-6a2 2 0 0 1 2-2ZM7 26v2M25 26v2"/></symbol>
+  <symbol id="i-kitchen" viewBox="0 0 32 32"><rect x="5" y="3" width="22" height="26" rx="2"/><path d="M5 11h22"/><circle cx="16" cy="20" r="4"/></symbol>
+  <symbol id="i-coffee" viewBox="0 0 32 32"><path d="M6 12h16v8a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6v-8ZM22 14h2a3 3 0 0 1 0 6h-2M11 4c-1 2 1 3 0 5M16 4c-1 2 1 3 0 5"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 32 32"><path d="M4 13a17 17 0 0 1 24 0M8 17.5a11 11 0 0 1 16 0M12 22a5 5 0 0 1 8 0"/><circle cx="16" cy="26" r="1"/></symbol>
+  <symbol id="i-tv" viewBox="0 0 32 32"><rect x="3" y="6" width="26" height="17" rx="2"/><path d="M11 28h10M16 23v5"/></symbol>
+  <symbol id="i-wash" viewBox="0 0 32 32"><rect x="5" y="3" width="22" height="26" rx="2"/><circle cx="16" cy="18" r="6"/><path d="M5 9h22"/></symbol>
+  <symbol id="i-door" viewBox="0 0 32 32"><path d="M7 29V4h14l4 3v22M7 29h18M18 16.5v1"/></symbol>
+  <symbol id="i-key" viewBox="0 0 32 32"><circle cx="10" cy="16" r="5"/><path d="M15 16h14M24 16v5M28 16v4"/></symbol>
+  <symbol id="i-towel" viewBox="0 0 32 32"><path d="M6 6h20v6H6zM8 12v14h16V12M8 20h16"/></symbol>
+  <symbol id="i-shower" viewBox="0 0 32 32"><path d="M6 28V8a4 4 0 0 1 8 0M10 12h8l-1-3h-6Z"/><path d="M12 16v1M15 16v2M18 16v1M12 21v1M15 21v1M18 21v1"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 32 32"><path d="M16 29s9-8.2 9-15a9 9 0 0 0-18 0c0 6.8 9 15 9 15Z"/><circle cx="16" cy="14" r="3.2"/></symbol>
+  <symbol id="i-mount" viewBox="0 0 32 32"><path d="M3 26 12 10l5 8 3-4 9 12Z"/></symbol>
+  <symbol id="i-city" viewBox="0 0 32 32"><path d="M4 28V12l7-4v20M11 28V6h10v22M21 28V14h7v14M3 28h26"/></symbol>
+  <symbol id="i-star" viewBox="0 0 32 32"><path d="m16 4 3.7 7.6 8.3 1.2-6 5.9 1.4 8.3L16 23.1 8.6 27l1.4-8.3-6-5.9 8.3-1.2Z"/></symbol>
+  <symbol id="i-dryer" viewBox="0 0 32 32"><path d="M6 12a7 7 0 0 1 7-7h9a4 4 0 0 1 0 8h-9a3 3 0 0 0-3 3v1M12 17l-2 11h4l1-11"/><path d="M26 8h3M26 11h3"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 32 32"><path d="M16 27S4 20 4 11.5A6.5 6.5 0 0 1 16 8a6.5 6.5 0 0 1 12 3.5C28 20 16 27 16 27Z"/></symbol>
+</svg>
+
+<div class="progress" id="progress"></div>
+<div class="cursor-ring" id="cursor-ring"><span><span lang="ro">Vezi</span><span lang="en">View</span></span></div>
+
+<!-- =====================================================================
+     MENIUL DE SUS
+     ===================================================================== -->
+<header class="topbar" id="topbar">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="M&T Apartment"><svg viewBox="0 0 880 470" role="img" aria-label="M&T Apartment"><use href="#logo"/></svg></a>
+    <nav aria-label="Meniu">
+      <a href="#apartament"><span lang="ro">Apartamentul</span><span lang="en">Apartment</span></a>
+      <a href="#camere"><span lang="ro">Camerele</span><span lang="en">Rooms</span></a>
+      <a href="#galerie"><span lang="ro">Galerie</span><span lang="en">Gallery</span></a>
+      <a href="#turda"><span lang="ro">Descoperă Turda</span><span lang="en">Explore Turda</span></a>
+      <a href="#recenzii"><span lang="ro">Recenzii</span><span lang="en">Reviews</span></a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="right">
+      <div class="lang" role="group" aria-label="Limba / Language">
+        <button type="button" data-setlang="ro" aria-pressed="true">RO</button>
+        <button type="button" data-setlang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn top-cta" href="#rezerva"><span lang="ro">Rezervă</span><span lang="en">Book now</span></a>
+      <button type="button" class="burger" id="burger" aria-label="Meniu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div>
+    <a class="big" href="#apartament"><span lang="ro">Apartamentul</span><span lang="en">The apartment</span></a>
+    <a class="big" href="#camere"><span lang="ro">Camerele</span><span lang="en">The rooms</span></a>
+    <a class="big" href="#galerie"><span lang="ro">Galerie</span><span lang="en">Gallery</span></a>
+    <a class="big" href="#turda"><span lang="ro">Descoperă Turda</span><span lang="en">Explore Turda</span></a>
+    <a class="big" href="#rezerva"><em><span lang="ro">Rezervă</span><span lang="en">Book</span></em></a>
+    <a class="big" href="#contact">Contact</a>
+  </div>
+  <div class="m-foot">+40 773 921 726 · +40 753 823 927<br>mt.central.apartament@gmail.com</div>
+</div>
+
+<!-- =====================================================================
+     1. HERO
+     ===================================================================== -->
+<section class="hero" aria-label="M&T Apartment">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="tag" data-hero><b><svg viewBox="0 0 32 32"><use href="#i-pin"/></svg></b><span lang="ro">Cazare în centrul Turzii · Cluj</span><span lang="en">Stay in central Turda · Cluj</span></div>
+      <!-- ✏️ Titlul (fiecare rând e un <span class="ln">) -->
+      <h1>
+        <span lang="ro"><span class="ln"><span>Ca acasă,</span></span><span class="ln"><span><em>în inima</em></span></span><span class="ln"><span>Turzii.</span></span></span>
+        <span lang="en"><span class="ln"><span>Feel at home</span></span><span class="ln"><span><em>in the heart</em></span></span><span class="ln"><span>of Turda.</span></span></span>
+      </h1>
+      <p class="lead" data-hero><span lang="ro">Un apartament cald și luminos, cu intrare separată, perfect pentru familii, cupluri sau prieteni. La câțiva pași de centru și la 5 km de Salina Turda.</span><span lang="en">A warm, bright apartment with its own entrance – perfect for families, couples or friends. Steps from the centre and 5 km from Turda Salt Mine.</span></p>
+      <ul class="hero-facts" data-hero>
+        <li><svg viewBox="0 0 32 32"><use href="#i-people"/></svg><span lang="ro">Până la 4 oaspeți</span><span lang="en">Up to 4 guests</span></li>
+        <li><svg viewBox="0 0 32 32"><use href="#i-door"/></svg><span lang="ro">Intrare separată</span><span lang="en">Private entrance</span></li>
+        <li><svg viewBox="0 0 32 32"><use href="#i-wifi"/></svg>Wi-Fi</li>
+      </ul>
+      <div class="actions" data-hero>
+        <a class="btn mag" href="#rezerva"><span lang="ro">Verifică disponibilitatea</span><span lang="en">Check availability</span></a>
+        <a class="btn soft mag" href="#galerie"><span lang="ro">Vezi pozele</span><span lang="en">See photos</span></a>
+      </div>
+    </div>
+    <div class="collage" id="collage">
+      <div class="photo c1" data-cursor="view"><img src="imagini/living.webp" width="1392" height="1800" srcset="imagini/living-480.webp 480w, imagini/living-800.webp 800w, imagini/living.webp 1392w" sizes="(min-width:980px) 450px, 72vw" alt="Livingul M&amp;T Apartment, luminos, cu canapea colțar" fetchpriority="high"></div>
+      <div class="photo c2" data-cursor="view"><img src="imagini/dormitor-detaliu.webp" width="1392" height="1800" srcset="imagini/dormitor-detaliu-480.webp 480w, imagini/dormitor-detaliu-800.webp 800w, imagini/dormitor-detaliu.webp 1392w" sizes="(min-width:980px) 290px, 46vw" alt="Dormitorul cu pat matrimonial și prosoape pregătite"></div>
+      <a class="badge b2" href="#recenzii" style="text-decoration:none"><div class="ic"><svg viewBox="0 0 32 32"><use href="#i-star"/></svg></div><div><b>4,9 <span class="stars" style="font-size:.9rem">★</span></b><span lang="ro">Preferat de oaspeți pe Airbnb</span><span lang="en">Airbnb Guest favourite</span></div></a>
+      <div class="badge b1"><div class="ic"><svg viewBox="0 0 32 32"><use href="#i-key"/></svg></div><div><span lang="ro">de la</span><span lang="en">from</span><b><span data-price>200</span> lei</b><span lang="ro">pe noapte</span><span lang="en">per night</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Banda care curge -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marquee">
+    <div class="mq"><span><span lang="ro">Ca acasă</span><span lang="en">Feel at home</span></span><i>●</i><span>Salina Turda</span><i>●</i><span><span lang="ro">Cheile Turzii</span><span lang="en">Turda Gorge</span></span><i>●</i><span><span lang="ro">Intrare separată</span><span lang="en">Private entrance</span></span><i>●</i><span><span lang="ro">Centrul orașului</span><span lang="en">City centre</span></span><i>●</i></div>
+    <div class="mq"><span><span lang="ro">Ca acasă</span><span lang="en">Feel at home</span></span><i>●</i><span>Salina Turda</span><i>●</i><span><span lang="ro">Cheile Turzii</span><span lang="en">Turda Gorge</span></span><i>●</i><span><span lang="ro">Intrare separată</span><span lang="en">Private entrance</span></span><i>●</i><span><span lang="ro">Centrul orașului</span><span lang="en">City centre</span></span><i>●</i></div>
+  </div>
+</div>
+
+<main>
+
+<!-- =====================================================================
+     2. APARTAMENTUL
+     ===================================================================== -->
+<section class="intro" id="apartament">
+  <div class="wrap">
+    <div class="kicker" data-reveal><span lang="ro">Apartamentul</span><span lang="en">The apartment</span></div>
+    <!-- ✏️ Textul mare -->
+    <p class="manifest" data-scrub><span lang="ro">Intri pe ușa ta, lași bagajele jos și te simți <em>ca acasă.</em> Un spațiu cald, curat și primitor, gândit pentru <em>momente liniștite</em> împreună.</span><span lang="en">Walk through your own door, drop your bags and feel <em>at home.</em> A warm, clean and welcoming space made for <em>quiet moments</em> together.</span></p>
+    <div class="intro-grid">
+      <div class="intro-photos">
+        <div class="photo" data-clip data-cursor="view"><img src="imagini/living-intrare.webp" width="1392" height="1800" srcset="imagini/living-intrare-480.webp 480w, imagini/living-intrare-800.webp 800w, imagini/living-intrare.webp 1392w" sizes="(min-width:960px) 25vw, 50vw" alt="Livingul, cu vedere spre dormitor" loading="lazy" data-parallax="-8"></div>
+        <div class="photo" data-clip data-cursor="view"><img src="imagini/bucatarie-detaliu.webp" width="1392" height="1800" srcset="imagini/bucatarie-detaliu-480.webp 480w, imagini/bucatarie-detaliu-800.webp 800w, imagini/bucatarie-detaliu.webp 1392w" sizes="(min-width:960px) 25vw, 50vw" alt="Bucătăria complet utilată, cu espressor și mașină de spălat" loading="lazy" data-parallax="-14"></div>
+      </div>
+      <div data-reveal>
+        <p><span lang="ro">Apartamentul are un dormitor cu pat matrimonial, un living cu canapea colțar care se face pat pentru încă două persoane, o bucătărie complet utilată și o baie modernă cu duș.</span><span lang="en">The apartment has a bedroom with a double bed, a living room with a corner sofa that turns into a bed for two more guests, a fully equipped kitchen and a modern bathroom with a walk-in shower.</span></p>
+        <p><span lang="ro">Ai intrarea ta, deci liniște și intimitate. Magazinele, restaurantele, farmaciile și stația de autobuz sunt la câțiva pași.</span><span lang="en">You have your own entrance, so it’s quiet and private. Shops, restaurants, pharmacies and the bus stop are a short walk away.</span></p>
+        <ul class="stats">
+          <li><b data-count="4">4</b><small><span lang="ro">oaspeți, ideal pentru o familie</span><span lang="en">guests – ideal for a family</span></small></li>
+          <li><b>2</b><small><span lang="ro">camere: dormitor + living</span><span lang="en">rooms: bedroom + living</span></small></li>
+          <li><b data-count="5">5</b><small><span lang="ro">km până la Salina Turda</span><span lang="en">km to Turda Salt Mine</span></small></li>
+          <li><b data-count="200" data-price>200</b><small><span lang="ro">lei / noapte, de la</span><span lang="en">lei / night, from</span></small></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     3. CAMERELE  (✏️ un <article class="room"> = o cameră)
+     ===================================================================== -->
+<section class="rooms" id="camere">
+  <div class="rooms-pin" id="rooms-pin">
+    <div class="wrap rooms-head">
+      <div>
+        <div class="kicker"><span lang="ro">Camerele</span><span lang="en">The rooms</span></div>
+        <h2 data-split><span lang="ro">Fiecare colț, <em>pregătit pentru tine</em></span><span lang="en">Every corner, <em>ready for you</em></span></h2>
+      </div>
+      <div class="hint"><span lang="ro">Derulează</span><span lang="en">Scroll</span></div>
+    </div>
+    <div class="rooms-track" id="rooms-track">
+      <article class="room">
+        <div class="photo" data-cursor="view"><img src="imagini/living.webp" width="1392" height="1800" srcset="imagini/living-480.webp 480w, imagini/living-800.webp 800w, imagini/living.webp 1392w" sizes="(min-width:960px) 380px, 82vw" alt="Living cu canapea colțar, măsuță și ferestre mari" loading="lazy"></div>
+        <div class="room-txt"><span class="room-tag">Living</span><h3><span lang="ro">Seri în familie</span><span lang="en">Family evenings</span></h3><p><span lang="ro">Canapea colțar comodă, Smart TV și multă lumină naturală. Locul unde vă strângeți seara.</span><span lang="en">A comfy corner sofa, Smart TV and lots of natural light – the place to gather in the evening.</span></p></div>
+      </article>
+      <article class="room">
+        <div class="photo" data-cursor="view"><img src="imagini/dormitor.webp" width="1392" height="1800" srcset="imagini/dormitor-480.webp 480w, imagini/dormitor-800.webp 800w, imagini/dormitor.webp 1392w" sizes="(min-width:960px) 380px, 82vw" alt="Dormitor cu pat matrimonial și dulap cu oglindă" loading="lazy"></div>
+        <div class="room-txt"><span class="room-tag"><span lang="ro">Dormitor</span><span lang="en">Bedroom</span></span><h3><span lang="ro">Somn liniștit</span><span lang="en">Restful sleep</span></h3><p><span lang="ro">Pat matrimonial cu lenjerie albă, dulap mare cu oglindă și prosoape pregătite la sosire.</span><span lang="en">A double bed with crisp white linen, a large mirrored wardrobe and towels ready when you arrive.</span></p></div>
+      </article>
+      <article class="room">
+        <div class="photo" data-cursor="view"><img src="imagini/bucatarie.webp" width="1392" height="1800" srcset="imagini/bucatarie-480.webp 480w, imagini/bucatarie-800.webp 800w, imagini/bucatarie.webp 1392w" sizes="(min-width:960px) 380px, 82vw" alt="Bucătărie cu plită, cuptor și hotă" loading="lazy"></div>
+        <div class="room-txt"><span class="room-tag"><span lang="ro">Bucătărie</span><span lang="en">Kitchen</span></span><h3><span lang="ro">Micul dejun, la tine</span><span lang="en">Breakfast your way</span></h3><p><span lang="ro">Plită, cuptor, hotă, frigider și espressor – gătești ca acasă, când vrei.</span><span lang="en">Hob, oven, hood, fridge and coffee machine – cook just like at home, whenever you like.</span></p></div>
+      </article>
+      <article class="room">
+        <div class="photo" data-cursor="view"><img src="imagini/baie.webp" width="1392" height="1800" srcset="imagini/baie-480.webp 480w, imagini/baie-800.webp 800w, imagini/baie.webp 1392w" sizes="(min-width:960px) 380px, 82vw" alt="Baie modernă cu duș cu pereți de sticlă" loading="lazy"></div>
+        <div class="room-txt"><span class="room-tag"><span lang="ro">Baie</span><span lang="en">Bathroom</span></span><h3><span lang="ro">Duș și relaxare</span><span lang="en">Fresh &amp; relaxed</span></h3><p><span lang="ro">Baie modernă cu duș walk-in cu pereți de sticlă, doar pentru voi.</span><span lang="en">A modern bathroom with a glass walk-in shower, just for you.</span></p></div>
+      </article>
+      <article class="room">
+        <div class="photo" data-cursor="view"><img src="imagini/canapea-extinsa.webp" width="1392" height="1800" srcset="imagini/canapea-extinsa-480.webp 480w, imagini/canapea-extinsa-800.webp 800w, imagini/canapea-extinsa.webp 1392w" sizes="(min-width:960px) 380px, 82vw" alt="Canapeaua din living extinsă ca pat" loading="lazy"></div>
+        <div class="room-txt"><span class="room-tag"><span lang="ro">Loc în plus</span><span lang="en">Extra space</span></span><h3><span lang="ro">Încă un pat, când e nevoie</span><span lang="en">An extra bed, when needed</span></h3><p><span lang="ro">Canapeaua din living se extinde ușor într-un pat pentru încă două persoane.</span><span lang="en">The living-room sofa easily opens into a bed for two more guests.</span></p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     4. GALERIE (click = se deschide mare; săgeți, Esc, swipe)
+     ===================================================================== -->
+<section id="galerie">
+  <div class="wrap">
+    <div class="gal-head">
+      <div>
+        <div class="kicker" data-reveal><span lang="ro">Galerie</span><span lang="en">Gallery</span></div>
+        <h2 data-split><span lang="ro">Așa arată <em>de fapt</em></span><span lang="en">What it <em>really</em> looks like</span></h2>
+      </div>
+      <p class="sub" data-reveal><span lang="ro">Poze reale, făcute de noi în apartament.</span><span lang="en">Real photos, taken by us in the apartment.</span></p>
+    </div>
+    <div class="gallery" id="gallery" data-stagger>
+      <figure class="big"><div class="photo" data-cursor="view"><img src="imagini/living.webp" width="1392" height="1800" srcset="imagini/living-480.webp 480w, imagini/living-800.webp 800w, imagini/living.webp 1392w" sizes="(min-width:860px) 50vw, 100vw" alt="Living luminos cu canapea colțar" loading="lazy"></div><figcaption>Living</figcaption></figure>
+      <figure><div class="photo" data-cursor="view"><img src="imagini/dormitor.webp" width="1392" height="1800" srcset="imagini/dormitor-480.webp 480w, imagini/dormitor-800.webp 800w, imagini/dormitor.webp 1392w" sizes="(min-width:860px) 25vw, 50vw" alt="Dormitor cu pat matrimonial" loading="lazy"></div><figcaption><span lang="ro">Dormitor</span><span lang="en">Bedroom</span></figcaption></figure>
+      <figure><div class="photo" data-cursor="view"><img src="imagini/bucatarie.webp" width="1392" height="1800" srcset="imagini/bucatarie-480.webp 480w, imagini/bucatarie-800.webp 800w, imagini/bucatarie.webp 1392w" sizes="(min-width:860px) 25vw, 50vw" alt="Bucătărie utilată" loading="lazy"></div><figcaption><span lang="ro">Bucătărie</span><span lang="en">Kitchen</span></figcaption></figure>
+      <figure><div class="photo" data-cursor="view"><img src="imagini/baie.webp" width="1392" height="1800" srcset="imagini/baie-480.webp 480w, imagini/baie-800.webp 800w, imagini/baie.webp 1392w" sizes="(min-width:860px) 25vw, 50vw" alt="Baie cu duș walk-in" loading="lazy"></div><figcaption><span lang="ro">Baie</span><span lang="en">Bathroom</span></figcaption></figure>
+      <figure><div class="photo" data-cursor="view"><img src="imagini/living-tv.webp" width="1392" height="1800" srcset="imagini/living-tv-480.webp 480w, imagini/living-tv-800.webp 800w, imagini/living-tv.webp 1392w" sizes="(min-width:860px) 25vw, 50vw" alt="Living cu Smart TV și măsuță de marmură" loading="lazy"></div><figcaption><span lang="ro">Living · TV</span><span lang="en">Living · TV</span></figcaption></figure>
+      <figure class="big"><div class="photo" data-cursor="view"><img src="imagini/dormitor-dulap.webp" width="1392" height="1800" srcset="imagini/dormitor-dulap-480.webp 480w, imagini/dormitor-dulap-800.webp 800w, imagini/dormitor-dulap.webp 1392w" sizes="(min-width:860px) 50vw, 100vw" alt="Dormitor cu dulap mare cu oglindă" loading="lazy"></div><figcaption><span lang="ro">Dormitor</span><span lang="en">Bedroom</span></figcaption></figure>
+      <figure><div class="photo" data-cursor="view"><img src="imagini/canapea-extinsa.webp" width="1392" height="1800" srcset="imagini/canapea-extinsa-480.webp 480w, imagini/canapea-extinsa-800.webp 800w, imagini/canapea-extinsa.webp 1392w" sizes="(min-width:860px) 25vw, 50vw" alt="Canapeaua extinsă ca pat" loading="lazy"></div><figcaption><span lang="ro">Canapea extensibilă</span><span lang="en">Sofa bed</span></figcaption></figure>
+      <figure><div class="photo" data-cursor="view"><img src="imagini/bucatarie-detaliu.webp" width="1392" height="1800" srcset="imagini/bucatarie-detaliu-480.webp 480w, imagini/bucatarie-detaliu-800.webp 800w, imagini/bucatarie-detaliu.webp 1392w" sizes="(min-width:860px) 25vw, 50vw" alt="Bucătărie cu espressor și mașină de spălat" loading="lazy"></div><figcaption><span lang="ro">Espressor</span><span lang="en">Coffee corner</span></figcaption></figure>
+      <figure><div class="photo" data-cursor="view"><img src="imagini/living-intrare.webp" width="1392" height="1800" srcset="imagini/living-intrare-480.webp 480w, imagini/living-intrare-800.webp 800w, imagini/living-intrare.webp 1392w" sizes="(min-width:860px) 25vw, 50vw" alt="Living cu vedere spre dormitor" loading="lazy"></div><figcaption><span lang="ro">Living → dormitor</span><span lang="en">Living → bedroom</span></figcaption></figure>
+      <figure><div class="photo" data-cursor="view"><img src="imagini/dormitor-detaliu.webp" width="1392" height="1800" srcset="imagini/dormitor-detaliu-480.webp 480w, imagini/dormitor-detaliu-800.webp 800w, imagini/dormitor-detaliu.webp 1392w" sizes="(min-width:860px) 25vw, 50vw" alt="Pat cu prosoape pregătite" loading="lazy"></div><figcaption><span lang="ro">Prosoape incluse</span><span lang="en">Towels included</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Galerie foto" aria-hidden="true">
+  <img alt="">
+  <button type="button" class="x" aria-label="Închide">✕</button>
+  <button type="button" class="prev" aria-label="Poza anterioară">←</button>
+  <button type="button" class="next" aria-label="Poza următoare">→</button>
+  <div class="cap"></div>
+</div>
+
+<!-- =====================================================================
+     5. DOTĂRI  (✏️ un <li> = o dotare)
+     ===================================================================== -->
+<section class="dark" id="dotari">
+  <div class="wrap">
+    <div class="amen-head">
+      <div>
+        <div class="kicker" data-reveal><span lang="ro">Dotări</span><span lang="en">Amenities</span></div>
+        <h2 data-split><span lang="ro">Tot ce ai nevoie, <em>deja aici</em></span><span lang="en">Everything you need, <em>already here</em></span></h2>
+      </div>
+      <p class="sub" data-reveal><span lang="ro">Vii doar cu bagajul. Restul e pregătit, ca să te simți bine din prima clipă.</span><span lang="en">Just bring your suitcase. Everything else is ready, so you feel good from the first minute.</span></p>
+    </div>
+    <ul class="amen-list" data-stagger>
+      <li><span class="ic"><svg viewBox="0 0 32 32"><use href="#i-people"/></svg></span><span><span lang="ro">Până la 4 persoane</span><span lang="en">Up to 4 guests</span></span></li>
+      <li><span class="ic"><svg viewBox="0 0 32 32"><use href="#i-bed"/></svg></span><span><span lang="ro">Pat matrimonial</span><span lang="en">Double bed</span></span></li>
+      <li><span class="ic"><svg viewBox="0 0 32 32"><use href="#i-sofa"/></svg></span><span><span lang="ro">Canapea extensibilă</span><span lang="en">Sofa bed</span></span></li>
+      <li><span class="ic"><svg viewBox="0 0 32 32"><use href="#i-towel"/></svg></span><span><span lang="ro">Lenjerie și prosoape</span><span lang="en">Linen &amp; towels</span></span></li>
+      <li><span class="ic"><svg viewBox="0 0 32 32"><use href="#i-kitchen"/></svg></span><span><span lang="ro">Bucătărie complet utilată</span><span lang="en">Fully equipped kitchen</span></span></li>
+      <li><span class="ic"><svg viewBox="0 0 32 32"><use href="#i-coffee"/></svg></span><span><span lang="ro">Espressor cu capsule</span><span lang="en">Capsule coffee machine</span></span></li>
+      <li><span class="ic"><svg viewBox="0 0 32 32"><use href="#i-wifi"/></svg></span><span><span lang="ro">Wi-Fi gratuit</span><span lang="en">Free Wi-Fi</span></span></li>
+      <li><span class="ic"><svg viewBox="0 0 32 32"><use href="#i-tv"/></svg></span><span>Smart TV</span></li>
+      <li><span class="ic"><svg viewBox="0 0 32 32"><use href="#i-wash"/></svg></span><span><span lang="ro">Mașină de spălat rufe</span><span lang="en">Washing machine</span></span></li>
+      <li><span class="ic"><svg viewBox="0 0 32 32"><use href="#i-shower"/></svg></span><span><span lang="ro">Duș walk-in</span><span lang="en">Walk-in shower</span></span></li>
+      <li><span class="ic"><svg viewBox="0 0 32 32"><use href="#i-dryer"/></svg></span><span><span lang="ro">Uscător de păr</span><span lang="en">Hairdryer</span></span></li>
+      <li><span class="ic"><svg viewBox="0 0 32 32"><use href="#i-door"/></svg></span><span><span lang="ro">Intrare separată</span><span lang="en">Private entrance</span></span></li>
+      <li><span class="ic"><svg viewBox="0 0 32 32"><use href="#i-pin"/></svg></span><span><span lang="ro">La parter, în centru</span><span lang="en">Ground floor, central</span></span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- =====================================================================
+     6. DESCOPERĂ TURDA
+     Pozele vin de pe Wikimedia Commons (licențe libere). Autorii sunt în referinte.html.
+     Dacă o poză nu se încarcă, rămâne desenul colorat de dedesubt.
+     ===================================================================== -->
+<section class="turda" id="turda">
+  <div class="wrap">
+    <div class="kicker" data-reveal><span lang="ro">Descoperă Turda</span><span lang="en">Explore Turda</span></div>
+    <h2 data-split><span lang="ro">Ce faci <em>în Turda</em></span><span lang="en">Things to do <em>in Turda</em></span></h2>
+    <p class="sub" data-reveal style="margin-top:1rem"><span lang="ro">Turda e un oraș mic, cu atracții mari. Din apartament ajungi repede la cele mai frumoase locuri din zonă – bune pentru o zi cu familia sau o escapadă în doi.</span><span lang="en">Turda is a small town with big sights. From the apartment you quickly reach the area’s best spots – great for a family day out or a getaway for two.</span></p>
+
+    <div class="t-grid" data-stagger>
+      <article class="spot">
+        <div class="pic"><div class="art"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 300V140Q200 20 400 140V300Z" fill="rgba(0,0,0,.22)"/><circle cx="200" cy="190" r="62" fill="none" stroke="rgba(251,247,241,.4)" stroke-width="2"/><path d="M200 128v124M138 190h124" stroke="rgba(251,247,241,.25)" stroke-width="1.5"/><ellipse cx="200" cy="285" rx="120" ry="12" fill="rgba(228,185,138,.4)"/></svg></div>
+          <img src="imagini/salina-turda-600.webp" srcset="imagini/salina-turda-600.webp 600w, imagini/salina-turda.webp 1200w" sizes="(min-width:1180px) 40vw, (min-width:760px) 50vw, 100vw" width="1200" height="900" decoding="async" alt="Interiorul Salinei Turda" loading="lazy"></div>
+        <span class="dist">~5 km</span>
+        <div class="body">
+          <h3>Salina Turda</h3>
+          <p><span lang="ro">O fostă mină de sare deschisă turiștilor din 1992 și una dintre cele mai cunoscute atracții din România. Sala Rudolf are 80 m lungime și 40 m înălțime, iar jos te așteaptă roata panoramică și lacul subteran cu bărci.</span><span lang="en">A former salt mine open to visitors since 1992 and one of Romania’s best-known sights. The Rudolf hall is 80 m long and 40 m high, and down below you’ll find the Ferris wheel and the underground boating lake.</span></p>
+          <ul class="todo"><li><span lang="ro">Roata panoramică</span><span lang="en">Ferris wheel</span></li><li><span lang="ro">Plimbare cu barca</span><span lang="en">Boat ride</span></li><li><span lang="ro">Bun pentru copii</span><span lang="en">Kid-friendly</span></li><li><span lang="ro">Ideal pe ploaie</span><span lang="en">Great on rainy days</span></li></ul>
+          <p class="pcred">Foto: <a href="https://commons.wikimedia.org/wiki/File:Salina_Turda_-_panoramio_(7).jpg" target="_blank" rel="noopener">Andrei Dan Suciu</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> · Wikimedia Commons</p>
+        </div>
+      </article>
+      <article class="spot">
+        <div class="pic"><div class="art"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 300V60l60 30 30-50 50 90v170Z" fill="rgba(0,0,0,.25)"/><path d="M400 300V40l-50 40-40-30-60 110v140Z" fill="rgba(0,0,0,.25)"/><path d="M196 300c2-40 6-80 4-120" stroke="rgba(190,220,230,.5)" stroke-width="3" fill="none"/></svg></div>
+          <img src="imagini/cheile-turzii-600.webp" srcset="imagini/cheile-turzii-600.webp 600w, imagini/cheile-turzii.webp 1200w" sizes="(min-width:1180px) 40vw, (min-width:760px) 50vw, 100vw" width="1200" height="900" decoding="async" alt="Pârâul Hășdate în Cheile Turzii" loading="lazy"></div>
+        <span class="dist">~13 km</span>
+        <div class="body">
+          <h3><span lang="ro">Cheile Turzii</span><span lang="en">Turda Gorge</span></h3>
+          <p><span lang="ro">Rezervație naturală cu un canion de aproape 3 km și pereți de calcar de sute de metri. Traseul prin chei durează cam o oră și jumătate pe sens.</span><span lang="en">A nature reserve with a canyon almost 3 km long and limestone walls hundreds of metres high. Walking the gorge takes about an hour and a half each way.</span></p>
+          <ul class="todo"><li><span lang="ro">Drumeție</span><span lang="en">Hiking</span></li><li><span lang="ro">Escaladă</span><span lang="en">Climbing</span></li><li><span lang="ro">Picnic</span><span lang="en">Picnic</span></li></ul>
+          <p class="pcred">Foto: <a href="https://commons.wikimedia.org/wiki/File:Cheile_Turzii_(Turda_Gorges).jpg" target="_blank" rel="noopener">Cristian Bortes</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a> · Wikimedia Commons</p>
+        </div>
+      </article>
+      <article class="spot">
+        <div class="pic"><div class="art"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M80 120h240l-120-50Z" fill="rgba(0,0,0,.22)"/><g fill="rgba(0,0,0,.2)"><rect x="100" y="130" width="22" height="140"/><rect x="160" y="130" width="22" height="140"/><rect x="218" y="130" width="22" height="140"/><rect x="278" y="130" width="22" height="140"/></g></svg></div>
+          <img src="imagini/castrul-potaissa-600.webp" srcset="imagini/castrul-potaissa-600.webp 600w, imagini/castrul-potaissa.webp 1200w" sizes="(min-width:1180px) 40vw, (min-width:760px) 50vw, 100vw" width="1200" height="900" decoding="async" alt="Ruinele castrului roman Potaissa din Turda" loading="lazy"></div>
+        <span class="dist"><span lang="ro">În oraș</span><span lang="en">In town</span></span>
+        <div class="body">
+          <h3><span lang="ro">Castrul Roman Potaissa</span><span lang="en">Potaissa Roman Fort</span></h3>
+          <p><span lang="ro">Ruinele castrului Legiunii a V-a Macedonica, care a stat aici din jurul anului 170. O plimbare prin istoria romană a Turzii.</span><span lang="en">The ruins of the fort of the Fifth Macedonian Legion, stationed here from around AD 170 – a walk through Turda’s Roman past.</span></p>
+          <ul class="todo"><li><span lang="ro">Istorie</span><span lang="en">History</span></li><li><span lang="ro">Plimbare ușoară</span><span lang="en">Easy walk</span></li></ul>
+          <p class="pcred">Foto: <a href="https://commons.wikimedia.org/wiki/File:Castra_Potaissa-5.jpg" target="_blank" rel="noopener">Codrin.B</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> · Wikimedia Commons</p>
+        </div>
+      </article>
+      <article class="spot">
+        <div class="pic"><div class="art"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="rgba(0,0,0,.22)"><rect x="40" y="150" width="70" height="150"/><path d="M120 300V120l40-30 40 30v180Z"/><rect x="210" y="140" width="80" height="160"/><rect x="300" y="170" width="60" height="130"/></g></svg></div>
+          <img src="imagini/centrul-turda-600.webp" srcset="imagini/centrul-turda-600.webp 600w, imagini/centrul-turda.webp 1200w" sizes="(min-width:1180px) 40vw, (min-width:760px) 50vw, 100vw" width="1200" height="900" decoding="async" alt="Clădire istorică în Piața Republicii din Turda" loading="lazy"></div>
+        <span class="dist"><span lang="ro">La câțiva pași</span><span lang="en">Steps away</span></span>
+        <div class="body">
+          <h3><span lang="ro">Centrul istoric</span><span lang="en">Historic centre</span></h3>
+          <p><span lang="ro">Piața Republicii, cu clădiri vechi, cafenele și Muzeul de Istorie. Perfect pentru o plimbare de seară după o zi plină.</span><span lang="en">Republic Square, with old buildings, cafés and the History Museum. Perfect for an evening stroll after a busy day.</span></p>
+          <ul class="todo"><li><span lang="ro">Cafenele</span><span lang="en">Cafés</span></li><li><span lang="ro">Muzeu</span><span lang="en">Museum</span></li><li><span lang="ro">Plimbare</span><span lang="en">Stroll</span></li></ul>
+          <p class="pcred">Foto: <a href="https://commons.wikimedia.org/wiki/File:2010_-_IMG_1176.jpg" target="_blank" rel="noopener">Ana Maria Catalina</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Wikimedia Commons</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="more" data-stagger>
+      <div><span class="ic"><svg viewBox="0 0 32 32"><use href="#i-mount"/></svg></span><div><b><span lang="ro">Cheile Turului și Cascada Ciucaș</span><span lang="en">Tur Gorge &amp; Ciucaș Waterfall</span></b><span class="t"><span lang="ro">Alte locuri frumoase de natură, la câțiva km de Cheile Turzii.</span><span lang="en">More beautiful nature spots, a few km from Turda Gorge.</span></span></div></div>
+      <div><span class="ic"><svg viewBox="0 0 32 32"><use href="#i-city"/></svg></span><div><b>Cluj-Napoca</b><span class="t"><span lang="ro">Centrul istoric, cafenele și evenimente – la aproximativ 30 km.</span><span lang="en">Historic centre, cafés and events – about 30 km away.</span></span></div></div>
+      <div><span class="ic"><svg viewBox="0 0 32 32"><use href="#i-heart"/></svg></span><div><b><span lang="ro">Te ajutăm cu recomandări</span><span lang="en">We’re happy to help</span></b><span class="t"><span lang="ro">Întreabă-ne pe WhatsApp unde să mănânci sau ce să vizitezi.</span><span lang="en">Ask us on WhatsApp where to eat or what to visit.</span></span></div></div>
+    </div>
+
+    <div class="around">
+      <div data-reveal>
+        <h3><span lang="ro">La câțiva pași de apartament</span><span lang="en">A short walk from the apartment</span></h3>
+        <ul class="chips">
+          <li><span lang="ro">Stație de autobuz</span><span lang="en">Bus stop</span></li>
+          <li><span lang="ro">Magazine și supermarketuri</span><span lang="en">Shops &amp; supermarkets</span></li>
+          <li><span lang="ro">Farmacii</span><span lang="en">Pharmacies</span></li>
+          <li><span lang="ro">Restaurante și cafenele</span><span lang="en">Restaurants &amp; cafés</span></li>
+          <li><span lang="ro">Muzeul de Istorie</span><span lang="en">History Museum</span></li>
+        </ul>
+        <div class="actions"><a class="btn soft mag" href="https://www.google.com/maps/search/?api=1&amp;query=Turda%2C+Rom%C3%A2nia" target="_blank" rel="noopener"><span lang="ro">Deschide în Google Maps</span><span lang="en">Open in Google Maps</span></a></div>
+        <p class="credit"><span lang="ro">Pozele cu Turda sunt imagini libere de pe Wikimedia Commons.</span><span lang="en">Turda photos are free images from Wikimedia Commons.</span> <a href="referinte.html"><span lang="ro">Vezi autorii și licențele</span><span lang="en">See authors &amp; licences</span></a></p>
+      </div>
+      <!-- ✏️ Harta arată orașul Turda. Pentru adresa exactă înlocuiește „Turda,+Romania” (doar cu acordul proprietarilor) -->
+      <div class="map" data-clip><button type="button" class="map-load" data-src="https://www.google.com/maps?q=Turda,+Romania&amp;z=14&amp;output=embed"><span class="pin"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-pin"/></svg></span><span><span lang="ro">Vezi harta Turzii</span><span lang="en">Show the map of Turda</span></span><small><span lang="ro">Se încarcă Google Maps</span><span lang="en">Loads Google Maps</span></small></button></div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     7. RECENZII – date reale de pe Airbnb (✏️ actualizează notele când se schimbă)
+     Textele recenziilor se adaugă în <script>, jos, în REVIEWS (apar automat sub note).
+     ===================================================================== -->
+<section class="reviews" id="recenzii">
+  <div class="wrap">
+    <div class="kicker" data-reveal><span lang="ro">Recenzii Airbnb</span><span lang="en">Airbnb reviews</span></div>
+    <h2 data-split><span lang="ro">Ce spun <em>oaspeții</em></span><span lang="en">What guests <em>say</em></span></h2>
+    <div class="rv-grid">
+      <div class="rv-score" data-reveal>
+        <div class="laurel"><span class="num">4,9</span></div>
+        <div class="fav"><span lang="ro">Preferat de oaspeți</span><span lang="en">Guest favourite</span></div>
+        <div class="stars">★★★★★</div>
+        <p><span lang="ro">Media din 10 recenzii pe Airbnb. 90% dintre oaspeți au dat 5 stele.</span><span lang="en">Average from 10 reviews on Airbnb. 90% of guests gave 5 stars.</span></p>
+        <a class="btn" href="https://www.airbnb.co.uk/rooms/1744196983275146929" target="_blank" rel="noopener"><span lang="ro">Citește recenziile pe Airbnb</span><span lang="en">Read the reviews on Airbnb</span></a>
+      </div>
+      <div class="rv-cats" data-reveal>
+        <ul class="bars">
+          <li><span><span lang="ro">Comunicare</span><span lang="en">Communication</span></span><i style="--v:100%"></i><b>5,0</b></li>
+          <li><span><span lang="ro">Raport calitate-preț</span><span lang="en">Value</span></span><i style="--v:100%"></i><b>5,0</b></li>
+          <li><span>Check-in</span><i style="--v:98%"></i><b>4,9</b></li>
+          <li><span><span lang="ro">Curățenie</span><span lang="en">Cleanliness</span></span><i style="--v:96%"></i><b>4,8</b></li>
+          <li><span><span lang="ro">Acuratețe</span><span lang="en">Accuracy</span></span><i style="--v:96%"></i><b>4,8</b></li>
+          <li><span><span lang="ro">Locație</span><span lang="en">Location</span></span><i style="--v:96%"></i><b>4,8</b></li>
+        </ul>
+        <div class="themes">
+          <span class="lbl"><span lang="ro">Ce menționează oaspeții cel mai des</span><span lang="en">What guests mention most</span></span>
+          <div><span class="th"><span lang="ro">Ospitalitate</span><span lang="en">Hospitality</span> <small>5</small></span><span class="th"><span lang="ro">Curățenie</span><span lang="en">Cleanliness</span> <small>3</small></span><span class="th"><span lang="ro">Locație</span><span lang="en">Location</span> <small>2</small></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="track" id="rv-track" hidden></div>
+    <div class="rv-nav" id="rv-nav" hidden>
+      <button type="button" data-rv="-1" aria-label="Înapoi">←</button>
+      <button type="button" data-rv="1" aria-label="Înainte">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     8. REZERVARE
+     ===================================================================== -->
+<section class="book dark" id="rezerva">
+  <div class="wrap book-grid">
+    <div>
+      <div class="kicker" data-reveal><span lang="ro">Rezervare</span><span lang="en">Booking</span></div>
+      <h2 data-split><span lang="ro">Hai în <em>Turda!</em></span><span lang="en">Come to <em>Turda!</em></span></h2>
+      <div class="big-price" data-reveal><b data-count="200" data-price>200</b><span><span lang="ro">lei / noapte</span><span lang="en">lei / night</span><br><span lang="ro">tarif de la</span><span lang="en">rates from</span></span></div>
+      <p class="sub" data-reveal><span lang="ro">Prețul final depinde de perioadă și de numărul de nopți. Alege datele, iar noi îți confirmăm disponibilitatea și oferta.</span><span lang="en">The final price depends on the dates and number of nights. Pick your dates and we’ll confirm availability and your offer.</span></p>
+      <ul class="perks" data-stagger>
+        <li><span lang="ro">Rezervi direct cu gazdele, fără taxe de platformă</span><span lang="en">Book directly with the hosts – no platform fees</span></li>
+        <li><span lang="ro">Confirmare pe WhatsApp sau telefonic</span><span lang="en">Confirmation via WhatsApp or phone</span></li>
+        <li><span lang="ro">Lenjerie și prosoape curate incluse</span><span lang="en">Fresh linen and towels included</span></li>
+        <li><span lang="ro">Nota 4,9 pe Airbnb · Preferat de oaspeți</span><span lang="en">Rated 4.9 on Airbnb · Guest favourite</span></li>
+      </ul>
+    </div>
+    <form class="card" id="book-form" data-reveal novalidate>
+      <h3><span lang="ro">Verifică disponibilitatea</span><span lang="en">Check availability</span></h3>
+      <div class="fields">
+        <div class="field"><label for="bk-in"><span lang="ro">Sosire</span><span lang="en">Check-in</span></label><input type="date" id="bk-in"></div>
+        <div class="field"><label for="bk-out"><span lang="ro">Plecare</span><span lang="en">Check-out</span></label><input type="date" id="bk-out"></div>
+        <div class="field full"><span class="lbl"><span lang="ro">Oaspeți</span><span lang="en">Guests</span></span>
+          <div class="stepper"><button type="button" id="g-minus" aria-label="Mai puțini oaspeți">−</button><output id="bk-g">2</output><button type="button" id="g-plus" aria-label="Mai mulți oaspeți">+</button></div>
+        </div>
+      </div>
+      <div class="sum" id="bk-sum" aria-live="polite"></div>
+      <a class="btn" id="bk-send" href="#contact" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg><span lang="ro">Trimite cererea pe WhatsApp</span><span lang="en">Send request on WhatsApp</span></a>
+      <p class="note"><span lang="ro">Estimare orientativă. Prețul final îl confirmăm noi. Nu se face nicio plată acum.</span><span lang="en">Estimate only. We confirm the final price. No payment is taken now.</span></p>
+      <div class="alt"><a href="tel:+40773921726"><span lang="ro">Sună-ne</span><span lang="en">Call us</span></a><a href="mailto:mt.central.apartament@gmail.com">E-mail</a></div>
+    </form>
+  </div>
+</section>
+
+<!-- =====================================================================
+     9. ÎNTREBĂRI  (✏️ un <details> = o întrebare)
+     Idei (doar dacă e adevărat): ora de check-in / check-out, parcare, animale, self check-in.
+     ===================================================================== -->
+<section id="intrebari">
+  <div class="wrap faq-grid">
+    <div class="head">
+      <div class="kicker" data-reveal><span lang="ro">Întrebări frecvente</span><span lang="en">FAQ</span></div>
+      <h2 data-split><span lang="ro">Bine <em>de știut</em></span><span lang="en">Good <em>to know</em></span></h2>
+      <p class="sub" data-reveal style="margin-top:1rem"><span lang="ro">Nu găsești răspunsul? Scrie-ne pe WhatsApp, răspundem cu drag.</span><span lang="en">Can’t find an answer? Message us on WhatsApp – we’re happy to help.</span></p>
+    </div>
+    <div class="faq" data-stagger>
+      <details open><summary><span><span lang="ro">Cum fac o rezervare?</span><span lang="en">How do I book?</span></span><i></i></summary><p><span lang="ro">Alege datele în formularul de rezervare și trimite cererea pe WhatsApp, sau sună-ne direct. Îți confirmăm disponibilitatea și prețul.</span><span lang="en">Pick your dates in the booking form and send the request on WhatsApp, or call us directly. We’ll confirm availability and price.</span></p></details>
+      <details><summary><span><span lang="ro">Cât costă o noapte?</span><span lang="en">How much is a night?</span></span><i></i></summary><p><span lang="ro">Tarifele pornesc de la <b data-price>200</b> lei pe noapte. Oferta finală depinde de perioadă și de numărul de nopți.</span><span lang="en">Rates start from <b data-price>200</b> lei per night. The final offer depends on the dates and number of nights.</span></p></details>
+      <details><summary><span><span lang="ro">E potrivit pentru o familie cu copii?</span><span lang="en">Is it good for a family with kids?</span></span><i></i></summary><p><span lang="ro">Da. Sunt 2 camere, pat matrimonial în dormitor și canapea extensibilă în living, bucătărie utilată și mașină de spălat – tot ce trebuie pentru câteva zile în familie.</span><span lang="en">Yes. There are 2 rooms, a double bed in the bedroom and a sofa bed in the living room, a full kitchen and a washing machine – everything you need for a few family days.</span></p></details>
+      <details><summary><span><span lang="ro">Sunt incluse lenjeria și prosoapele?</span><span lang="en">Are linen and towels included?</span></span><i></i></summary><p><span lang="ro">Da, te așteaptă lenjerie curată și prosoape pregătite la sosire.</span><span lang="en">Yes, fresh linen and towels are ready when you arrive.</span></p></details>
+      <details><summary><span><span lang="ro">Cât de departe sunt Salina și Cheile Turzii?</span><span lang="en">How far are the Salt Mine and the Gorge?</span></span><i></i></summary><p><span lang="ro">Salina Turda e la aproximativ 5 km, iar Cheile Turzii la aproximativ 13 km.</span><span lang="en">Turda Salt Mine is about 5 km away and Turda Gorge about 13 km.</span></p></details>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     10. CONTACT  (✏️ la telefon schimbi și textul, și linkul tel:+40...)
+     ===================================================================== -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="kicker" data-reveal>Contact</div>
+    <h2 class="contact-title" data-split><span lang="ro">Te așteptăm <em>cu drag.</em></span><span lang="en">We can’t wait <em>to host you.</em></span></h2>
+    <div class="contact-grid" data-stagger>
+      <div class="c-card"><span class="k"><span lang="ro">Telefon</span><span lang="en">Phone</span></span><a class="v" href="tel:+40773921726">+40 773 921 726</a><span class="links"><a class="btn mag" data-wa href="#contact"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a><a class="btn soft mag" href="tel:+40773921726"><span lang="ro">Sună</span><span lang="en">Call</span></a></span></div>
+      <div class="c-card"><span class="k"><span lang="ro">Telefon</span><span lang="en">Phone</span></span><a class="v" href="tel:+40753823927">+40 753 823 927</a><span class="links"><a class="btn mag" data-wa2 href="#contact"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a><a class="btn soft mag" href="tel:+40753823927"><span lang="ro">Sună</span><span lang="en">Call</span></a></span></div>
+      <div class="c-card"><span class="k">E-mail</span><a class="v mail" href="mailto:mt.central.apartament@gmail.com">mt.central.apartament@gmail.com</a><span class="links"><a class="btn soft mag" href="mailto:mt.central.apartament@gmail.com"><span lang="ro">Scrie-ne</span><span lang="en">Email us</span></a></span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div><h3>M&amp;T Apartment</h3><span lang="ro">Apartament în regim hotelier în centrul orașului Turda. Ca acasă, oriunde ai fi venit.</span><span lang="en">A holiday apartment in the centre of Turda. Feel at home, wherever you came from.</span></div>
+      <div><h3><span lang="ro">Navigare</span><span lang="en">Navigate</span></h3><div class="f-list"><a href="#apartament"><span lang="ro">Apartamentul</span><span lang="en">Apartment</span></a><a href="#galerie"><span lang="ro">Galerie</span><span lang="en">Gallery</span></a><a href="#turda"><span lang="ro">Descoperă Turda</span><span lang="en">Explore Turda</span></a><a href="#rezerva"><span lang="ro">Rezervare</span><span lang="en">Booking</span></a></div></div>
+      <div><h3>Contact</h3><div class="f-list"><a href="tel:+40773921726">+40 773 921 726</a><a href="tel:+40753823927">+40 753 823 927</a><a data-wa href="#contact">WhatsApp</a></div></div>
+      <div><h3>E-mail</h3><div class="f-list"><a href="mailto:mt.central.apartament@gmail.com" style="word-break:break-all">mt.central.apartament@gmail.com</a></div></div>
+    </div>
+    <svg class="f-big" viewBox="0 0 880 470" role="img" aria-label="M&T Apartment"><use href="#logo"/></svg>
+    <div class="f-bot">
+      <div>© <span id="yr">2026</span> M&amp;T Apartment · Turda. <span lang="ro">Toate drepturile rezervate.</span><span lang="en">All rights reserved.</span></div>
+      <div class="f-btns">
+        <!-- Pagina cu autorii și licențele pozelor (NU o șterge) -->
+        <a class="pill" href="referinte.html"><span lang="ro">Referințe foto</span><span lang="en">Photo credits</span></a>
+        <button type="button" class="pill" id="totop"><span lang="ro">Sus ↑</span><span lang="en">Top ↑</span></button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar">
+  <div class="p"><span lang="ro">de la</span><span lang="en">from</span><b><span data-price>200</span> lei</b></div>
+  <div class="b"><a class="btn wa" data-wa href="#contact" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a><a class="btn" href="#rezerva"><span lang="ro">Rezervă</span><span lang="en">Book</span></a></div>
+</div>
+
+<!-- Animații (GSAP). Dacă nu se încarcă, site-ul merge oricum. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<script>
+/* =====================================================================
+   SETĂRI  (✏️)
+   ===================================================================== */
+var PRET_DE_LA = 200;                     // ✏️ prețul „de la”, în lei / noapte
+var WHATSAPP_NUMBER   = "40773921726";    // ✏️ numărul principal de WhatsApp
+var WHATSAPP_NUMBER_2 = "40753823927";    // ✏️ al doilea număr
+var MAX_OASPETI = 4;
+
+var WHATSAPP_MESSAGES = {
+  ro: "Bună ziua! Sunt interesat(ă) de cazare la M&T Apartment. Aș dori să verific disponibilitatea și prețul pentru perioada [data sosirii] – [data plecării], pentru [număr] persoane. Mulțumesc!",
+  en: "Hello! I am interested in staying at M&T Apartment. I would like to check availability and price for [check-in date] – [check-out date], for [number] guests. Thank you!"
+};
+
+/* RECENZII AIRBNB (✏️) – notele (4,9 etc.) sunt deja în secțiune. Aici poți adăuga TEXTELE recenziilor,
+   copiate de pe Airbnb, câte una între acolade – apar automat sub note:
+     { nume: "Prenume", data: "octombrie 2026", text: "Textul recenziei de pe Airbnb." },  */
+var REVIEWS = [
+  // { nume: "", data: "", text: "" },
+];
+var AIRBNB_LINK = "https://www.airbnb.co.uk/rooms/1744196983275146929";   // ✏️ linkul anunțului (notele sunt scrise direct în secțiunea Recenzii)
+
+var SEO_EN = {
+  title: "Turda Accommodation near Turda Salt Mine | M&T Apartment",
+  description: "Private holiday apartment in central Turda, Romania, with its own entrance for up to 4 guests, 5 km from Turda Salt Mine. From 200 lei/night – book directly on WhatsApp.",
+  ogTitle: "M&T Apartment – Feel at home in central Turda",
+  ogDescription: "Private apartment in central Turda, own entrance, up to 4 guests. From 200 lei/night."
+};
+
+(function(){
+var root = document.documentElement;
+var currentLang = "ro";
+var lenis = null, hasGsap = false;
+var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+var fine = window.matchMedia && matchMedia("(hover:hover) and (pointer:fine)").matches;
+
+/* ---------- Prețul peste tot ---------- */
+document.querySelectorAll("[data-price]").forEach(function(el){ el.textContent = PRET_DE_LA; if(el.hasAttribute("data-count")) el.setAttribute("data-count", PRET_DE_LA); });
+
+/* ---------- WhatsApp ---------- */
+function wa(n, msg){ return "https://wa.me/" + n + "?text=" + encodeURIComponent(msg); }
+function setWaLinks(){
+  document.querySelectorAll("a[data-wa]").forEach(function(a){ a.href = wa(WHATSAPP_NUMBER, WHATSAPP_MESSAGES[currentLang]); a.target = "_blank"; a.rel = "noopener"; });
+  document.querySelectorAll("a[data-wa2]").forEach(function(a){ a.href = wa(WHATSAPP_NUMBER_2, WHATSAPP_MESSAGES[currentLang]); a.target = "_blank"; a.rel = "noopener"; });
+}
+
+/* ---------- Limba ---------- */
+function roMeta(sel){ var m = document.querySelector(sel); return m ? (m.getAttribute("data-ro") || m.content) : ""; }
+var SEO_RO = { title: document.querySelector("title").getAttribute("data-ro") || document.title,
+  description: roMeta('meta[name="description"]'),
+  ogTitle: roMeta('meta[property="og:title"]'),
+  ogDescription: roMeta('meta[property="og:description"]') };
+function setMeta(s, v){ var m = document.querySelector(s); if(m) m.content = v; }
+function setLang(lang){
+  currentLang = lang; root.lang = lang; root.setAttribute("data-lang", lang);
+  var seo = lang === "en" ? SEO_EN : SEO_RO;
+  document.title = seo.title;
+  setMeta('meta[name="description"]', seo.description);
+  setMeta('meta[property="og:title"]', seo.ogTitle);
+  setMeta('meta[property="og:description"]', seo.ogDescription);
+  document.querySelectorAll("[data-setlang]").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-setlang") === lang ? "true" : "false"); });
+  setWaLinks(); updateBooking(); updateRating();
+  try{ localStorage.setItem("lang", lang); }catch(e){}
+  if(hasGsap){ requestAnimationFrame(function(){ ScrollTrigger.refresh(); }); }
+}
+document.querySelectorAll("[data-setlang]").forEach(function(b){ b.addEventListener("click", function(){
+  var lang = b.getAttribute("data-setlang");
+  setLang(lang);
+  /* adresa din bară arată limba aleasă (index / en.html), ca linkul copiat să deschidă aceeași limbă */
+  try{ var url = new URL(lang === "en" ? "en.html" : "./", location.href); url.hash = location.hash; history.replaceState(null, "", url); }catch(e){}
+}); });
+
+/* ---------- Pozele cu Turda de pe Wikimedia Commons (dacă nu merg, rămâne desenul) ---------- */
+document.querySelectorAll("img[data-commons]").forEach(function(img){
+  var p = img.getAttribute("data-commons"), file = p.split("/").pop(), base = "https://upload.wikimedia.org/wikipedia/commons/";
+  var tries = [base + "thumb/" + p + "/1024px-" + file, base + p], i = 0;
+  img.addEventListener("error", function(){ i++; if(i < tries.length) img.src = tries[i]; else img.remove(); });
+  img.src = tries[0];
+});
+/* ---------- Poze: încearcă alte extensii; dacă lipsesc, rămâne caseta ---------- */
+var EXT = [".jpg",".jpeg",".png",".webp",".JPG",".JPEG",".PNG",".WEBP"];
+document.querySelectorAll(".photo img").forEach(function(img){
+  var base = (img.getAttribute("src") || "").replace(/\.[A-Za-z]+$/, ""), i = 0;
+  function next(){ img.removeAttribute("srcset"); if(i < EXT.length){ img.src = base + EXT[i++]; } else { var f = img.closest("figure[data-optional]"); if(f){ f.remove(); } else { img.remove(); } if(hasGsap) ScrollTrigger.refresh(); } }
+  img.addEventListener("error", next);
+  if(img.complete && img.naturalWidth === 0){ next(); }
+});
+
+/* ---------- Recenzii (textele din REVIEWS apar sub note) ---------- */
+function updateRating(){}
+(function(){
+  var list = REVIEWS.filter(function(r){ return r && r.text; });
+  if(!list.length) return;
+  var track = document.getElementById("rv-track");
+  track.hidden = false; document.getElementById("rv-nav").hidden = false;
+  list.forEach(function(r){
+    var c = document.createElement("article"); c.className = "rv";
+    var s = document.createElement("div"); s.className = "stars"; s.textContent = "★★★★★";
+    var p = document.createElement("p"); p.textContent = "“" + r.text + "”";
+    var who = document.createElement("div"); who.className = "who";
+    var av = document.createElement("span"); av.className = "av"; av.textContent = (r.nume || "?").trim().charAt(0).toUpperCase();
+    var w = document.createElement("div"), b = document.createElement("b"), sm = document.createElement("small");
+    b.textContent = r.nume || ""; sm.textContent = r.data || "";
+    w.appendChild(b); w.appendChild(sm); who.appendChild(av); who.appendChild(w);
+    c.appendChild(s); c.appendChild(p); c.appendChild(who); track.appendChild(c);
+  });
+  document.querySelectorAll("[data-rv]").forEach(function(btn){
+    btn.addEventListener("click", function(){ var card = track.querySelector(".rv"); var step = card ? card.offsetWidth + 16 : 320; track.scrollBy({left: step * +btn.getAttribute("data-rv"), behavior: "smooth"}); });
+  });
+})();
+
+/* ---------- Formularul de rezervare ---------- */
+var bIn = document.getElementById("bk-in"), bOut = document.getElementById("bk-out"), bG = document.getElementById("bk-g"),
+    bSum = document.getElementById("bk-sum"), bSend = document.getElementById("bk-send"),
+    gMinus = document.getElementById("g-minus"), gPlus = document.getElementById("g-plus"), guests = 2;
+function iso(d){ return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
+function nice(v){ var p = v.split("-"); return p[2] + "." + p[1] + "." + p[0]; }
+var today = new Date(); bIn.min = iso(today);
+function nights(){ if(!bIn.value || !bOut.value) return 0; return Math.round((new Date(bOut.value) - new Date(bIn.value)) / 864e5); }
+function row(a, b, cls){ var d = document.createElement("div"); if(cls) d.className = cls; var x = document.createElement("span"); x.textContent = a; var y = document.createElement("span"); if(cls === "tot"){ var bb = document.createElement("b"); bb.textContent = b; y.appendChild(bb); } else { y.textContent = b; } d.appendChild(x); d.appendChild(y); return d; }
+function updateBooking(){
+  if(!bSum) return;
+  var en = currentLang === "en", n = nights();
+  bG.textContent = guests; gMinus.disabled = guests <= 1; gPlus.disabled = guests >= MAX_OASPETI;
+  if(bIn.value){ var m = new Date(bIn.value); m.setDate(m.getDate() + 1); bOut.min = iso(m); }
+  bSum.textContent = "";
+  var msg;
+  if(bIn.value && bOut.value && n <= 0){
+    bSum.appendChild(row(en ? "Check-out must be after check-in." : "Plecarea trebuie să fie după sosire.", "", "warn"));
+    msg = WHATSAPP_MESSAGES[currentLang];
+  } else if(n > 0){
+    bSum.appendChild(row(PRET_DE_LA + " lei × " + n + (en ? (n === 1 ? " night" : " nights") : (n === 1 ? " noapte" : " nopți")), (en ? "from " : "de la ") + (PRET_DE_LA * n) + " lei"));
+    bSum.appendChild(row(en ? "Guests" : "Oaspeți", String(guests)));
+    bSum.appendChild(row(en ? "Estimated total" : "Total estimat", (en ? "from " : "de la ") + (PRET_DE_LA * n) + " lei", "tot"));
+    msg = en
+      ? "Hello! I would like to book M&T Apartment.\nCheck-in: " + nice(bIn.value) + "\nCheck-out: " + nice(bOut.value) + " (" + n + (n === 1 ? " night" : " nights") + ")\nGuests: " + guests + "\nIs it available? Thank you!"
+      : "Bună ziua! Aș dori să rezerv la M&T Apartment.\nSosire: " + nice(bIn.value) + "\nPlecare: " + nice(bOut.value) + " (" + n + (n === 1 ? " noapte" : " nopți") + ")\nPersoane: " + guests + "\nEste disponibil? Mulțumesc!";
+  } else {
+    bSum.appendChild(row(en ? "Choose your dates to see an estimate." : "Alege datele ca să vezi o estimare.", ""));
+    bSum.appendChild(row(en ? "Rate" : "Tarif", (en ? "from " : "de la ") + PRET_DE_LA + (en ? " lei / night" : " lei / noapte"), "tot"));
+    msg = en
+      ? "Hello! I would like to book M&T Apartment for " + guests + (guests === 1 ? " guest" : " guests") + ". My dates: [check-in] – [check-out]. Thank you!"
+      : "Bună ziua! Aș dori să rezerv la M&T Apartment pentru " + guests + (guests === 1 ? " persoană" : " persoane") + ". Perioada: [data sosirii] – [data plecării]. Mulțumesc!";
+  }
+  bSend.href = wa(WHATSAPP_NUMBER, msg);
+}
+bIn.addEventListener("change", function(){ if(bOut.value && bOut.value <= bIn.value){ var m = new Date(bIn.value); m.setDate(m.getDate() + 2); bOut.value = iso(m); } updateBooking(); });
+bOut.addEventListener("change", updateBooking);
+gMinus.addEventListener("click", function(){ if(guests > 1){ guests--; updateBooking(); } });
+gPlus.addEventListener("click", function(){ if(guests < MAX_OASPETI){ guests++; updateBooking(); } });
+document.getElementById("book-form").addEventListener("submit", function(e){ e.preventDefault(); });
+
+/* ---------- Meniul pe telefon ---------- */
+var burger = document.getElementById("burger"), menu = document.getElementById("menu");
+function toggleMenu(open){
+  document.body.classList.toggle("menu-open", open);
+  burger.setAttribute("aria-expanded", open ? "true" : "false");
+  menu.setAttribute("aria-hidden", open ? "false" : "true");
+  if(lenis){ open ? lenis.stop() : lenis.start(); }
+}
+burger.addEventListener("click", function(){ toggleMenu(!document.body.classList.contains("menu-open")); });
+
+/* ---------- Scroll lin către secțiuni ---------- */
+document.addEventListener("click", function(e){
+  var a = e.target.closest('a[href^="#"]'); if(!a) return;
+  var id = a.getAttribute("href");
+  if(a.hasAttribute("data-wa") || a.hasAttribute("data-wa2") || a.id === "bk-send") return;
+  var t = id === "#top" ? document.body : document.querySelector(id);
+  if(!t || t.hidden) return;
+  e.preventDefault();
+  if(document.body.classList.contains("menu-open")) toggleMenu(false);
+  if(lenis){ lenis.scrollTo(id === "#top" ? 0 : t, {offset: -70, duration: 1.6}); }
+  else { t.scrollIntoView({behavior: reduce ? "auto" : "smooth"}); }
+});
+document.getElementById("totop").addEventListener("click", function(){ lenis ? lenis.scrollTo(0, {duration: 2}) : window.scrollTo({top: 0, behavior: "smooth"}); });
+
+/* ---------- Bara de sus, progres, bara de rezervare ---------- */
+var topbar = document.getElementById("topbar"), mbar = document.getElementById("mbar"), prog = document.getElementById("progress"), lastY = 0;
+var bookSec = document.getElementById("rezerva");
+function onScroll(){
+  var y = window.scrollY || 0, h = document.documentElement.scrollHeight - innerHeight;
+  topbar.classList.toggle("solid", y > 30);
+  topbar.classList.toggle("hide", y > innerHeight && y > lastY + 2 && !document.body.classList.contains("menu-open"));
+  if(y < lastY - 2) topbar.classList.remove("hide");
+  var r = bookSec.getBoundingClientRect();
+  var inBook = r.top < innerHeight * .6 && r.bottom > innerHeight * .4;
+  mbar.classList.toggle("show", y > innerHeight * .7 && !inBook);
+  prog.style.transform = "scaleX(" + (h > 0 ? y / h : 0) + ")";
+  lastY = y;
+}
+window.addEventListener("scroll", onScroll, {passive: true});
+
+/* ---------- Harta: se încarcă la click ---------- */
+document.querySelectorAll(".map-load").forEach(function(b){
+  b.addEventListener("click", function(){
+    var f = document.createElement("iframe");
+    f.src = b.getAttribute("data-src"); f.title = currentLang === "en" ? "Map of Turda" : "Harta Turda";
+    f.referrerPolicy = "no-referrer-when-downgrade"; f.allowFullscreen = true;
+    b.parentNode.appendChild(f); b.remove();
+  });
+});
+
+/* ---------- Galeria mare ---------- */
+(function(){
+  var lb = document.getElementById("lb"), big = lb.querySelector("img"), cap = lb.querySelector(".cap"), items = [], idx = 0, last;
+  function collect(){
+    items = [];
+    document.querySelectorAll("#gallery figure").forEach(function(f){
+      var img = f.querySelector(".photo img");
+      if(img && img.naturalWidth > 0){ var fc = f.querySelector("figcaption"); items.push({src: img.src, alt: img.alt, fig: f, cap: fc ? fc.innerText.trim() : ""}); }
+    });
+  }
+  function show(i){ idx = (i + items.length) % items.length; var it = items[idx]; big.style.opacity = 0; setTimeout(function(){ big.src = it.src; big.alt = it.alt; big.style.opacity = 1; }, 120); cap.textContent = (it.cap ? it.cap + "  ·  " : "") + (idx + 1) + " / " + items.length; }
+  function open(fig){
+    collect();
+    if(!items.length){ return; }
+    var i = items.findIndex(function(x){ return x.fig === fig; });
+    if(i < 0){ i = items.findIndex(function(x){ return x.src === (fig.querySelector("img") || {}).src; }); }
+    last = document.activeElement; show(i < 0 ? 0 : i);
+    lb.classList.add("open"); lb.setAttribute("aria-hidden", "false");
+    if(lenis) lenis.stop(); else document.body.style.overflow = "hidden";
+    lb.querySelector(".x").focus();
+  }
+  function close(){ lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); if(lenis) lenis.start(); else document.body.style.overflow = ""; if(last) last.focus(); }
+  document.querySelectorAll("[data-cursor='view']").forEach(function(p){
+    p.setAttribute("tabindex", "0"); p.setAttribute("role", "button"); p.setAttribute("aria-label", currentLang === "en" ? "Open photo" : "Deschide poza");
+    p.addEventListener("click", function(){ open(p.closest("figure") || p); });
+    p.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); open(p.closest("figure") || p); } });
+  });
+  lb.querySelector(".x").addEventListener("click", close);
+  lb.querySelector(".prev").addEventListener("click", function(e){ e.stopPropagation(); show(idx - 1); });
+  lb.querySelector(".next").addEventListener("click", function(e){ e.stopPropagation(); show(idx + 1); });
+  lb.addEventListener("click", function(e){ if(e.target === lb) close(); });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && document.body.classList.contains("menu-open")) toggleMenu(false);
+    if(!lb.classList.contains("open")) return;
+    if(e.key === "Escape") close(); if(e.key === "ArrowLeft") show(idx - 1); if(e.key === "ArrowRight") show(idx + 1);
+  });
+  var x0 = null;
+  lb.addEventListener("touchstart", function(e){ x0 = e.touches[0].clientX; }, {passive: true});
+  lb.addEventListener("touchend", function(e){ if(x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if(Math.abs(dx) > 45) show(idx + (dx < 0 ? 1 : -1)); x0 = null; });
+})();
+
+/* ---------- Pornire: limba ---------- */
+var startLang = "ro";
+var pageLang = root.getAttribute("data-lang") === "en" ? "en" : "ro";   // en.html pornește în engleză
+startLang = pageLang;
+try{ var u = new URLSearchParams(location.search).get("lang"), s = localStorage.getItem("lang"); startLang = (u === "en" || u === "ro") ? u : (pageLang === "en" ? "en" : (s === "en" ? "en" : "ro")); }catch(e){}
+setLang(startLang);
+try{ document.getElementById("yr").textContent = new Date().getFullYear(); }catch(e){}
+onScroll();
+
+/* =====================================================================
+   ANIMAȚII
+   ===================================================================== */
+var loader = document.getElementById("loader");
+if(loader) loader.remove();
+
+if(reduce || !window.gsap || !window.ScrollTrigger){
+  root.classList.add("static");
+  return;
+}
+hasGsap = true;
+root.classList.add("anim");
+gsap.registerPlugin(ScrollTrigger);
+gsap.defaults({ease: "power3.out", duration: .7});
+ScrollTrigger.config({ignoreMobileResize: true});
+
+/* Intro: totul apare rapid și lin (doar opacitate + mișcare mică, foarte ușor pentru telefon) */
+gsap.timeline()
+  .from(".hero h1 .ln>span", {y: 24, autoAlpha: 0, stagger: .08}, .05)
+  .from("[data-hero]", {y: 16, autoAlpha: 0, stagger: .06}, .15)
+  .from("#collage .c1", {autoAlpha: 0, scale: .96, duration: .9}, 0)
+  .from("#collage .c2", {autoAlpha: 0, y: 24, duration: .8}, .2)
+  .from("#collage .badge", {autoAlpha: 0, y: 14, scale: .95, stagger: .1, ease: "back.out(1.7)", duration: .6}, .45);
+
+/* Colajul din hero – mișcare ușoară la scroll (doar pe calculator) */
+var mm = gsap.matchMedia();
+mm.add("(min-width: 960px)", function(){
+  gsap.to("#collage .c2", {yPercent: -10, ease: "none", scrollTrigger: {trigger: ".hero", start: "top top", end: "bottom top", scrub: .3}});
+  gsap.to("#collage .b1", {yPercent: -40, ease: "none", scrollTrigger: {trigger: ".hero", start: "top top", end: "bottom top", scrub: .3}});
+});
+
+/* Titluri, texte și grupuri: apar o singură dată, rapid */
+function reveal(targets, trigger, opts){
+  gsap.from(targets, Object.assign({y: 18, autoAlpha: 0, scrollTrigger: {trigger: trigger, start: "top 90%", once: true}}, opts || {}));
+}
+gsap.utils.toArray("[data-split],[data-scrub],[data-reveal]").forEach(function(el){ reveal(el, el); });
+gsap.utils.toArray("[data-stagger]").forEach(function(el){ reveal(el.children, el, {stagger: .05, y: 22}); });
+
+/* Pozele: apar cu o ușoară mărire (fără efecte grele) */
+gsap.utils.toArray("[data-clip]").forEach(function(el){
+  var img = el.querySelector("img");
+  gsap.from(el, {autoAlpha: 0, y: 20, duration: .8, scrollTrigger: {trigger: el, start: "top 92%", once: true}});
+  if(img) gsap.from(img, {scale: 1.06, duration: 1.1, scrollTrigger: {trigger: el, start: "top 92%", once: true}});
+});
+
+/* Cifrele numără */
+gsap.utils.toArray("[data-count]").forEach(function(el){
+  var to = +el.getAttribute("data-count") || 0, o = {v: 0};
+  ScrollTrigger.create({trigger: el, start: "top 92%", once: true, onEnter: function(){ gsap.to(o, {v: to, duration: 1.2, ease: "power2.out", onUpdate: function(){ el.textContent = Math.round(o.v); }}); }});
+});
+
+/* Camerele: derulare orizontală pe calculator, swipe pe telefon */
+mm.add("(min-width: 960px)", function(){
+  var track = document.getElementById("rooms-track");
+  function dist(){ return Math.max(0, track.scrollWidth - innerWidth); }
+  gsap.to(track, {x: function(){ return -dist(); }, ease: "none", scrollTrigger: {trigger: "#rooms-pin", start: "top top", end: function(){ return "+=" + dist(); }, pin: true, scrub: .4, invalidateOnRefresh: true, anticipatePin: 1}});
+});
+mm.add("(max-width: 959px)", function(){ reveal(".room", "#rooms-track", {x: 30, y: 0, stagger: .06}); });
+
+/* Cursor + butoane „magnetice” (doar pe calculator) */
+if(fine){
+  document.body.classList.add("has-cursor");
+  var ring = document.getElementById("cursor-ring");
+  var rx = gsap.quickTo(ring, "x", {duration: .45, ease: "power3"}), ry = gsap.quickTo(ring, "y", {duration: .45, ease: "power3"});
+  addEventListener("mousemove", function(e){ document.body.classList.add("cursor-on"); rx(e.clientX); ry(e.clientY); });
+  document.addEventListener("mouseover", function(e){
+    var v = e.target.closest("[data-cursor='view']"), l = e.target.closest("a,button,summary,input,label");
+    ring.classList.toggle("view", !!v); ring.classList.toggle("hover", !v && !!l);
+  });
+  document.querySelectorAll(".mag").forEach(function(b){
+    var mx = gsap.quickTo(b, "x", {duration: .6, ease: "elastic.out(1,.4)"}), my = gsap.quickTo(b, "y", {duration: .6, ease: "elastic.out(1,.4)"});
+    b.addEventListener("mousemove", function(e){ var r = b.getBoundingClientRect(); mx((e.clientX - r.left - r.width / 2) * .25); my((e.clientY - r.top - r.height / 2) * .35); });
+    b.addEventListener("mouseleave", function(){ mx(0); my(0); });
+  });
+}
+
+addEventListener("load", function(){ ScrollTrigger.refresh(); });
+})();
+</script>
+</body>
+</html>
