@@ -49,18 +49,18 @@
 <link rel="alternate" hreflang="en" href="https://andreijoldes.github.io/mt-apartment/?lang=en">
 <link rel="alternate" hreflang="x-default" href="https://andreijoldes.github.io/mt-apartment/">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#FBF8F4">
+<meta name="theme-color" content="#FBF7F1">
 <!-- Iconițe: icon.svg (tab-ul din browser), apple-touch-icon.png (iPhone), icon-192/512.png (Android) -->
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 
-<!-- Fonturi: Young Serif (titluri – cald, cu personalitate) + Figtree (text – prietenos, ușor de citit) + Caveat (mici notițe scrise de mână) -->
+<!-- Fonturi: Newsreader (titluri – elegant, cald, ca într-o revistă) + Manrope (text – curat, serios și prietenos) -->
 <link rel="preload" as="image" href="imagini/living.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400..700&family=Caveat:wght@500..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Manrope:wght@400..700&display=swap" rel="stylesheet">
 
 <!-- Date pentru Google. ✏️ Schimbă aici dacă schimbi telefonul, e-mailul sau prețul -->
 <script type="application/ld+json">
@@ -73,24 +73,23 @@
       pereții aurii din living, peretele mov din dormitor, canapeaua, perna teracota, lemnul de stejar
    ===================================================================== */
 :root{
-  --cream:#FBF8F4;   /* fundalul principal – alb cald */
-  --oat:#F3ECE6;     /* fundal secundar */
-  --linen:#E8DDD6;   /* linii, casete */
-  --honey:#B8925E;   /* alama lămpilor și auriul pereților din living – detalii */
-  --clay:#7A5C6E;    /* MOV – peretele din dormitor – culoarea principală (butoane, accente) */
-  --clay-d:#634A5A;
-  --mauve:#7A5C6E;
+  --cream:#FBF7F1;   /* fundalul principal – alb cald */
+  --oat:#F4ECE1;     /* fundal secundar – ovăz */
+  --linen:#EADFD0;   /* linii, casete */
+  --honey:#C8955A;   /* auriul pereților din living */
+  --clay:#B4654A;    /* teracota pernei – butoanele principale */
+  --clay-d:#9A5139;
+  --mauve:#8C6F80;   /* movul peretelui din dormitor */
   --sage:#7F8F6C;
-  --cocoa:#3F2F35;   /* prună-ciocolată – secțiunile închise */
-  --ink:#35282C;     /* titluri */
-  --body:#5A4A4F;    /* text */
-  --muted:#8A7A80;
-  --line:rgba(63,47,53,.13);
-  --line-d:rgba(251,248,244,.18);
+  --cocoa:#4B3428;   /* maro cald – titluri și secțiunile închise */
+  --ink:#3A2A21;     /* text principal */
+  --body:#5C4B41;
+  --muted:#8A786C;
+  --line:rgba(75,52,40,.13);
+  --line-d:rgba(251,247,241,.18);
 
-  --serif:"Young Serif",Georgia,"Times New Roman",serif;
-  --hand:"Caveat","Segoe Print","Bradley Hand",cursive;
-  --sans:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 
   --ease:cubic-bezier(.16,1,.3,1);
   --pad:clamp(1.25rem,4vw,3.5rem);
@@ -111,11 +110,10 @@ body{margin:0;background:var(--cream);color:var(--body);font:400 1.06rem/1.7 var
 img,svg{max-width:100%}
 a{color:inherit}
 h1,h2,h3{font-family:var(--serif);color:var(--ink);font-weight:400;margin:0;line-height:1.06;letter-spacing:-.025em;font-optical-sizing:auto}
-h2{font-size:clamp(2.1rem,4.8vw,3.8rem)}
+h2{font-size:clamp(2.3rem,5.4vw,4.4rem)}
 h3{font-size:clamp(1.3rem,1.9vw,1.55rem);font-weight:400;letter-spacing:-.01em}
 em{font-style:italic}
-h1 em,h2 em{color:var(--clay);font-style:normal}
-.hand{font-family:var(--hand);font-weight:600;color:var(--clay);line-height:1.1}
+h1 em,h2 em{color:var(--clay)}
 p{margin:0 0 1rem;max-width:60ch}
 :focus-visible{outline:2px solid var(--clay);outline-offset:4px;border-radius:8px}
 ::selection{background:var(--clay);color:#fff}
@@ -126,7 +124,7 @@ section{position:relative;padding:clamp(4.5rem,11vw,9rem) 0}
 .sub{font-size:clamp(1.05rem,1.4vw,1.18rem);color:var(--muted)}
 .dark{background:var(--cocoa);color:rgba(251,247,241,.8)}
 .dark h2,.dark h3{color:var(--cream)}
-.dark h2 em{color:#E4B98A;font-style:normal}
+.dark h2 em{color:#E4B98A}
 .dark .kicker{color:rgba(251,247,241,.6)}
 .dark .kicker::before{background:#E4B98A}
 .dark .sub{color:rgba(251,247,241,.68)}
@@ -142,7 +140,7 @@ html[data-lang="ro"] [lang="en"]:not(html),html[data-lang="en"] [lang="ro"]:not(
 .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:3.3rem;padding:.85rem 1.7rem;border-radius:999px;border:1.5px solid var(--clay);background:var(--clay);color:#fff;font:600 .92rem var(--sans);letter-spacing:.01em;text-decoration:none;cursor:pointer;overflow:hidden;isolation:isolate;transition:color .45s var(--ease),border-color .45s,transform .45s var(--ease),box-shadow .45s}
 .btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--clay-d);border-radius:inherit;transform:translateY(101%);transition:transform .55s var(--ease)}
 .btn:hover::before{transform:none}
-.btn:hover{box-shadow:0 14px 28px -14px rgba(122,92,110,.6)}
+.btn:hover{box-shadow:0 14px 28px -14px rgba(180,101,74,.7)}
 .btn svg{width:1.2rem;height:1.2rem;flex:none}
 .btn.soft{background:#fff;color:var(--ink);border-color:var(--linen)}
 .btn.soft::before{background:var(--oat)}
@@ -207,7 +205,7 @@ html[data-lang="ro"] [lang="en"]:not(html),html[data-lang="en"] [lang="ro"]:not(
 .menu-open .menu{clip-path:circle(150% at calc(100% - 3rem) 2.5rem);visibility:visible}
 .menu-open .topbar{background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 .menu a.big{display:block;font:400 clamp(2.4rem,10vw,4rem)/1.15 var(--serif);color:var(--ink);text-decoration:none;letter-spacing:-.02em;opacity:0;transform:translateY(30px);transition:opacity .5s,transform .8s var(--ease)}
-.menu a.big em{color:var(--clay);font-style:normal}
+.menu a.big em{color:var(--clay)}
 .menu-open .menu a.big{opacity:1;transform:none}
 .menu-open .menu a.big:nth-child(2){transition-delay:.05s}.menu-open .menu a.big:nth-child(3){transition-delay:.1s}.menu-open .menu a.big:nth-child(4){transition-delay:.15s}.menu-open .menu a.big:nth-child(5){transition-delay:.2s}.menu-open .menu a.big:nth-child(6){transition-delay:.25s}
 .menu .m-foot{margin-top:auto;padding-top:1.5rem;border-top:1px solid var(--line);font:500 .9rem/1.9 var(--sans);color:var(--muted)}
@@ -220,9 +218,7 @@ html[data-lang="ro"] [lang="en"]:not(html),html[data-lang="en"] [lang="ro"]:not(
 .hero .tag{display:inline-flex;align-items:center;gap:.6rem;padding:.45rem 1rem .45rem .5rem;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line);font:500 .86rem var(--sans);color:var(--body)}
 .hero .tag b{display:inline-grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--oat)}
 .hero .tag b svg{width:15px;height:15px;stroke:var(--clay);fill:none;stroke-width:2}
-.hero h1{font-size:clamp(2.8rem,7.2vw,5.8rem);line-height:1.02;letter-spacing:-.03em;margin-top:1.3rem}
-.hero h1 em{position:relative;display:inline-block;padding-bottom:.12em}
-.hero h1 em::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.02em;height:.22em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M2 9c30-6 60-7 95-4s70 4 101-3' fill='none' stroke='%23B8925E' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.hero h1{font-size:clamp(3rem,8vw,6.6rem);line-height:.98;letter-spacing:-.035em;margin-top:1.3rem}
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
 .hero h1 .ln>span{display:block}
 .hero .lead{font-size:clamp(1.08rem,1.5vw,1.25rem);color:var(--body);max-width:44ch;margin:1.5rem 0 0}
@@ -237,10 +233,6 @@ html[data-lang="ro"] [lang="en"]:not(html),html[data-lang="en"] [lang="ro"]:not(
 .badge .ic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--oat);flex:none}
 .badge .ic svg{width:22px;height:22px;stroke:var(--clay);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .badge.b1{right:-2%;bottom:8%}
-.hand-note{position:absolute;left:3%;top:30%;transform:rotate(-7deg);font:600 1.55rem/1 var(--hand);color:var(--clay);display:flex;align-items:flex-start;gap:.2rem}
-.hand-note{flex-direction:column;align-items:center}
-.hand-note svg{width:40px;height:40px;margin:.1rem 0 0 -1.5rem}
-@media (max-width:600px){.hand-note{font-size:1.25rem;top:29%}}
 .badge.b2{left:4%;top:8%}
 .badge.b2 .stars{color:var(--honey);letter-spacing:.1em}
 @media (min-width:980px){.hero{padding-top:8rem;min-height:100vh;min-height:100svh;display:flex;align-items:center}.hero-grid{grid-template-columns:1.05fr 1fr}.badge.b1{right:-6%}}
@@ -256,8 +248,8 @@ html[data-lang="ro"] [lang="en"]:not(html),html[data-lang="en"] [lang="ro"]:not(
 /* =====================================================================
    6. APARTAMENTUL (manifest + cifre)
    ===================================================================== */
-.intro .manifest{font:400 clamp(1.7rem,3.6vw,3rem)/1.25 var(--serif);letter-spacing:-.02em;color:var(--ink);max-width:24ch;margin:0}
-.intro .manifest em{color:var(--clay);font-style:normal}
+.intro .manifest{font:300 clamp(1.8rem,4vw,3.4rem)/1.2 var(--serif);letter-spacing:-.02em;color:var(--ink);max-width:24ch;margin:0}
+.intro .manifest em{color:var(--clay)}
 .intro-grid{display:grid;gap:clamp(3rem,6vw,5.5rem);margin-top:clamp(3rem,6vw,5rem);align-items:center}
 .intro-photos{display:grid;grid-template-columns:1.15fr 1fr;gap:1rem;align-items:start}
 .intro-photos .photo{border-radius:var(--r);aspect-ratio:3/4}
@@ -382,7 +374,7 @@ html[data-lang="ro"] [lang="en"]:not(html),html[data-lang="en"] [lang="ro"]:not(
 .reviews{background:var(--oat);overflow:hidden}
 .rv-grid{display:grid;gap:1.2rem;margin:clamp(2.2rem,4vw,3rem) 0 1.4rem}
 .rv-score{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.6rem;padding:clamp(1.8rem,3vw,2.6rem);border-radius:var(--r);background:#fff;box-shadow:0 0 0 1px var(--line)}
-.rv-score .num{font:400 clamp(4.5rem,9vw,6.5rem)/1 var(--serif);letter-spacing:-.04em;color:var(--ink)}
+.rv-score .num{font:300 clamp(4.5rem,9vw,6.5rem)/1 var(--serif);letter-spacing:-.04em;color:var(--ink)}
 .rv-score .fav{font:600 .78rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--clay)}
 .rv-score p{margin:.4rem 0 .8rem;color:var(--body);font-size:.95rem}
 .rv-cats{padding:clamp(1.6rem,3vw,2.4rem);border-radius:var(--r);background:#fff;box-shadow:0 0 0 1px var(--line)}
@@ -421,7 +413,7 @@ html[data-lang="ro"] [lang="en"]:not(html),html[data-lang="en"] [lang="ro"]:not(
 .book::before{content:"";position:absolute;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(200,149,90,.22),transparent 65%);left:-260px;top:-260px;pointer-events:none}
 .book-grid{position:relative;z-index:1;display:grid;gap:clamp(3rem,6vw,5rem);align-items:center}
 .big-price{display:flex;align-items:flex-end;gap:.9rem;margin:1.4rem 0 1.4rem;color:var(--cream)}
-.big-price b{font:400 clamp(5.5rem,15vw,11rem)/.82 var(--serif);letter-spacing:-.05em}
+.big-price b{font:300 clamp(5.5rem,15vw,11rem)/.82 var(--serif);letter-spacing:-.05em}
 .big-price span{font:500 .95rem/1.5 var(--sans);color:rgba(251,247,241,.7);padding-bottom:.6rem}
 .perks{list-style:none;margin:1.8rem 0 0;padding:0;display:grid;gap:.7rem}
 .perks li{display:flex;gap:.8rem;align-items:center;color:rgba(251,247,241,.88)}
@@ -474,7 +466,7 @@ html[data-lang="ro"] [lang="en"]:not(html),html[data-lang="en"] [lang="ro"]:not(
    14. CONTACT + SUBSOL
    ===================================================================== */
 .contact{background:var(--oat)}
-.contact-title{font-size:clamp(2.6rem,7vw,5.6rem);letter-spacing:-.03em;line-height:1.02}
+.contact-title{font-size:clamp(2.8rem,8vw,6.6rem);letter-spacing:-.04em;line-height:1}
 .contact-grid{display:grid;gap:1rem;margin-top:clamp(2.5rem,5vw,3.5rem)}
 .c-card{display:flex;flex-direction:column;gap:.6rem;padding:1.6rem;border-radius:var(--r);background:#fff;transition:transform .5s var(--ease),box-shadow .5s}
 .c-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
@@ -642,7 +634,6 @@ footer .pill:hover{background:rgba(251,247,241,.2);color:var(--cream)}
       <div class="photo c1" data-cursor="view"><img src="imagini/living.webp" width="1392" height="1800" alt="Livingul M&amp;T Apartment, luminos, cu canapea colțar" fetchpriority="high"></div>
       <div class="photo c2" data-cursor="view"><img src="imagini/dormitor-detaliu.webp" width="1392" height="1800" alt="Dormitorul cu pat matrimonial și prosoape pregătite"></div>
       <a class="badge b2" href="#recenzii" style="text-decoration:none"><div class="ic"><svg viewBox="0 0 32 32"><use href="#i-star"/></svg></div><div><b>4,9 <span class="stars" style="font-size:.9rem">★</span></b><span lang="ro">Preferat de oaspeți pe Airbnb</span><span lang="en">Airbnb Guest favourite</span></div></a>
-      <div class="hand-note" aria-hidden="true"><span lang="ro">dormitorul nostru</span><span lang="en">our bedroom</span><svg viewBox="0 0 60 50"><path d="M30 4c10 10 12 24 2 40M32 44l-8-5M32 44l4-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>
       <div class="badge b1"><div class="ic"><svg viewBox="0 0 32 32"><use href="#i-key"/></svg></div><div><span lang="ro">de la</span><span lang="en">from</span><b><span data-price>200</span> lei</b><span lang="ro">pe noapte</span><span lang="en">per night</span></div></div>
     </div>
   </div>
@@ -732,7 +723,7 @@ footer .pill:hover{background:rgba(251,247,241,.2);color:var(--cream)}
         <div class="kicker" data-reveal><span lang="ro">Galerie</span><span lang="en">Gallery</span></div>
         <h2 data-split><span lang="ro">Așa arată <em>de fapt</em></span><span lang="en">What it <em>really</em> looks like</span></h2>
       </div>
-      <p class="hand" data-reveal style="font-size:clamp(1.6rem,2.4vw,2rem);margin:0;transform:rotate(-2deg)"><span lang="ro">poze reale, făcute de noi ♡</span><span lang="en">real photos, taken by us ♡</span></p>
+      <p class="sub" data-reveal><span lang="ro">Poze reale, făcute de noi în apartament.</span><span lang="en">Real photos, taken by us in the apartment.</span></p>
     </div>
     <div class="gallery" id="gallery" data-stagger>
       <figure class="big"><div class="photo" data-cursor="view"><img src="imagini/living.webp" width="1392" height="1800" alt="Living luminos cu canapea colțar" loading="lazy"></div><figcaption>Living</figcaption></figure>
@@ -983,7 +974,7 @@ footer .pill:hover{background:rgba(251,247,241,.2);color:var(--cream)}
 <footer>
   <div class="wrap">
     <div class="f-top">
-      <div><h4>M&amp;T Apartment</h4><div class="hand" style="font-size:1.7rem;color:#E4B98A;margin-bottom:.4rem"><span lang="ro">Vă așteptăm cu drag!</span><span lang="en">We look forward to hosting you!</span></div><span lang="ro">Apartament în regim hotelier în centrul orașului Turda. Ca acasă, oriunde ai fi venit.</span><span lang="en">A holiday apartment in the centre of Turda. Feel at home, wherever you came from.</span></div>
+      <div><h4>M&amp;T Apartment</h4><span lang="ro">Apartament în regim hotelier în centrul orașului Turda. Ca acasă, oriunde ai fi venit.</span><span lang="en">A holiday apartment in the centre of Turda. Feel at home, wherever you came from.</span></div>
       <div><h4><span lang="ro">Navigare</span><span lang="en">Navigate</span></h4><div class="f-list"><a href="#apartament"><span lang="ro">Apartamentul</span><span lang="en">Apartment</span></a><a href="#galerie"><span lang="ro">Galerie</span><span lang="en">Gallery</span></a><a href="#turda"><span lang="ro">Descoperă Turda</span><span lang="en">Explore Turda</span></a><a href="#rezerva"><span lang="ro">Rezervare</span><span lang="en">Booking</span></a></div></div>
       <div><h4>Contact</h4><div class="f-list"><a href="tel:+40773921726">+40 773 921 726</a><a href="tel:+40753823927">+40 753 823 927</a><a data-wa href="#contact">WhatsApp</a></div></div>
       <div><h4>E-mail</h4><div class="f-list"><a href="mailto:mt.central.apartament@gmail.com" style="word-break:break-all">mt.central.apartament@gmail.com</a></div></div>
