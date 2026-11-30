@@ -542,7 +542,7 @@ html[data-lang="ro"] [lang="en"]:not(html),html[data-lang="en"] [lang="ro"]:not(
 @media (min-width:860px){.contact-grid{grid-template-columns:repeat(3,1fr)}}
 footer{background:var(--cocoa);color:rgba(251,247,241,.65);padding:clamp(3.5rem,7vw,5rem) 0 calc(6.5rem + env(safe-area-inset-bottom,0px));font:400 .95rem/1.8 var(--sans);overflow:hidden}
 footer .f-top{display:grid;gap:2rem;padding-bottom:2.5rem;border-bottom:1px solid var(--line-d)}
-footer h3{margin:0 0 .6rem;font:600 .8rem/1.5 var(--sans);letter-spacing:normal;color:#E4B98A}
+footer h2{margin:0 0 .6rem;font:600 .8rem/1.5 var(--sans);letter-spacing:normal;color:#E4B98A}
 footer a{color:var(--cream);text-decoration:none}
 footer a:hover{color:#E4B98A}
 footer .f-list{display:grid}
@@ -1038,10 +1038,10 @@ footer .pill:hover{background:rgba(251,247,241,.2);color:var(--cream)}
 <footer>
   <div class="wrap">
     <div class="f-top">
-      <div><h3>M&amp;T Apartment</h3><span lang="ro">Apartament în regim hotelier în centrul orașului Turda. Ca acasă, oriunde ai fi venit.</span><span lang="en">A holiday apartment in the centre of Turda. Feel at home, wherever you came from.</span></div>
-      <div><h3><span lang="ro">Navigare</span><span lang="en">Navigate</span></h3><div class="f-list"><a href="#apartament"><span lang="ro">Apartamentul</span><span lang="en">Apartment</span></a><a href="#galerie"><span lang="ro">Galerie</span><span lang="en">Gallery</span></a><a href="#turda"><span lang="ro">Descoperă Turda</span><span lang="en">Explore Turda</span></a><a href="#rezerva"><span lang="ro">Rezervare</span><span lang="en">Booking</span></a></div></div>
-      <div><h3>Contact</h3><div class="f-list"><a href="tel:+40773921726">+40 773 921 726</a><a href="tel:+40753823927">+40 753 823 927</a><a data-wa href="#contact">WhatsApp</a></div></div>
-      <div><h3>E-mail</h3><div class="f-list"><a href="mailto:mt.central.apartament@gmail.com" style="word-break:break-all">mt.central.apartament@gmail.com</a></div></div>
+      <div><h2>M&amp;T Apartment</h2><span lang="ro">Apartament în regim hotelier în centrul orașului Turda. Ca acasă, oriunde ai fi venit.</span><span lang="en">A holiday apartment in the centre of Turda. Feel at home, wherever you came from.</span></div>
+      <div><h2><span lang="ro">Navigare</span><span lang="en">Navigate</span></h2><div class="f-list"><a href="#apartament"><span lang="ro">Apartamentul</span><span lang="en">Apartment</span></a><a href="#galerie"><span lang="ro">Galerie</span><span lang="en">Gallery</span></a><a href="#turda"><span lang="ro">Descoperă Turda</span><span lang="en">Explore Turda</span></a><a href="#rezerva"><span lang="ro">Rezervare</span><span lang="en">Booking</span></a></div></div>
+      <div><h2>Contact</h2><div class="f-list"><a href="tel:+40773921726">+40 773 921 726</a><a href="tel:+40753823927">+40 753 823 927</a><a data-wa href="#contact">WhatsApp</a></div></div>
+      <div><h2>E-mail</h2><div class="f-list"><a href="mailto:mt.central.apartament@gmail.com" style="word-break:break-all">mt.central.apartament@gmail.com</a></div></div>
     </div>
     <svg class="f-big" viewBox="0 0 880 470" role="img" aria-label="M&T Apartment"><use href="#logo"/></svg>
     <div class="f-bot">
@@ -1061,8 +1061,8 @@ footer .pill:hover{background:rgba(251,247,241,.2);color:var(--cream)}
 </div>
 
 <!-- Animații (GSAP). Dacă nu se încarcă, site-ul merge oricum. -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 
 <script>
 /* =====================================================================
@@ -1093,7 +1093,8 @@ var SEO_EN = {
   ogDescription: "Private apartment in central Turda, own entrance, up to 4 guests. From 200 lei/night."
 };
 
-(function(){
+/* Pornește după ce pagina și scripturile de animație (defer) s-au încărcat */
+document.addEventListener("DOMContentLoaded", function(){
 var root = document.documentElement;
 var currentLang = "ro";
 var lenis = null, hasGsap = false;
@@ -1131,10 +1132,12 @@ function setLang(lang){
 }
 document.querySelectorAll("[data-setlang]").forEach(function(b){ b.addEventListener("click", function(){
   var lang = b.getAttribute("data-setlang");
-  setLang(lang);
-  /* adresa din bară arată limba aleasă (index / en.html), ca linkul copiat să deschidă aceeași limbă */
-  try{ var url = new URL(lang === "en" ? "en.html" : "./", location.href); url.hash = location.hash; history.replaceState(null, "", url); }catch(e){}
+  setLang(lang); syncUrl(lang);
 }); });
+/* adresa din bară arată limba aleasă (index / en.html), ca linkul copiat să deschidă aceeași limbă */
+function syncUrl(lang){
+  try{ var url = new URL(lang === "en" ? "en.html" : "./", location.href); url.hash = location.hash; if(url.href !== location.href) history.replaceState(null, "", url); }catch(e){}
+}
 
 /* ---------- Pozele cu Turda de pe Wikimedia Commons (dacă nu merg, rămâne desenul) ---------- */
 document.querySelectorAll("img[data-commons]").forEach(function(img){
@@ -1313,6 +1316,7 @@ var pageLang = root.getAttribute("data-lang") === "en" ? "en" : "ro";   // en.ht
 startLang = pageLang;
 try{ var u = new URLSearchParams(location.search).get("lang"), s = localStorage.getItem("lang"); startLang = (u === "en" || u === "ro") ? u : (pageLang === "en" ? "en" : (s === "en" ? "en" : "ro")); }catch(e){}
 setLang(startLang);
+if(startLang !== pageLang) syncUrl(startLang);
 try{ document.getElementById("yr").textContent = new Date().getFullYear(); }catch(e){}
 onScroll();
 
@@ -1332,11 +1336,12 @@ gsap.registerPlugin(ScrollTrigger);
 gsap.defaults({ease: "power3.out", duration: .7});
 ScrollTrigger.config({ignoreMobileResize: true});
 
-/* Intro: totul apare rapid și lin (doar opacitate + mișcare mică, foarte ușor pentru telefon) */
+/* Intro: textul și poza mare sunt vizibile din prima clipă (Google măsoară cât de repede apar),
+   animația doar le așază lin în poziție; restul elementelor apar cu fade */
 gsap.timeline()
-  .from(".hero h1 .ln>span", {y: 24, autoAlpha: 0, stagger: .08}, .05)
-  .from("[data-hero]", {y: 16, autoAlpha: 0, stagger: .06}, .15)
-  .from("#collage .c1", {autoAlpha: 0, scale: .96, duration: .9}, 0)
+  .from(".hero h1 .ln>span", {y: 22, stagger: .08}, .05)
+  .from("[data-hero]", {y: 12, stagger: .05, duration: .6}, .1)
+  .from("#collage .c1", {scale: 1.035, duration: 1.1}, 0)
   .from("#collage .c2", {autoAlpha: 0, y: 24, duration: .8}, .2)
   .from("#collage .badge", {autoAlpha: 0, y: 14, scale: .95, stagger: .1, ease: "back.out(1.7)", duration: .6}, .45);
 
@@ -1393,7 +1398,7 @@ if(fine){
 }
 
 addEventListener("load", function(){ ScrollTrigger.refresh(); });
-})();
+});
 </script>
 </body>
 </html>
