@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# ✏️ Dacă iei un domeniu propriu, schimbă adresa de mai jos
+Sitemap: https://andreijoldes.github.io/mt-apartment/sitemap.xml

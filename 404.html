@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ro">
+<!-- Pagina care apare când cineva deschide o adresă greșită.
+     Linkurile încep cu /mt-apartment/ ca să meargă din orice adresă greșită.
+     ✏️ Dacă muți site-ul pe un domeniu propriu, schimbă /mt-apartment/ în / -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pagina nu există | M&amp;T Apartment Turda</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FBF8F4">
+<link rel="icon" href="/mt-apartment/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/mt-apartment/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400..700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FBF8F4;--oat:#F3ECE6;--clay:#7A5C6E;--clay-d:#634A5A;--cocoa:#3F2F35;--ink:#35282C;--body:#5A4A4F;--muted:#8A7A80;--line:rgba(63,47,53,.13)}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;display:grid;place-items:center;padding:2rem 1rem;background:radial-gradient(80% 60% at 80% 15%,rgba(200,149,90,.14),transparent 70%),var(--cream);color:var(--body);font:400 1.05rem/1.7 "Figtree",system-ui,sans-serif;text-align:center}
+main{max-width:34rem}
+.logo{width:110px;height:auto;fill:var(--cocoa);display:block;margin:0 auto 2rem}
+.num{font:400 clamp(6rem,24vw,10rem)/.9 "Young Serif",Georgia,serif;color:var(--clay);letter-spacing:-.05em}
+h1{font:400 clamp(1.8rem,5vw,2.6rem)/1.15 "Young Serif",Georgia,serif;color:var(--ink);letter-spacing:-.02em;margin:1rem 0 .6rem}
+.hand{font:600 1.6rem/1.1 "Caveat",cursive;color:var(--clay);transform:rotate(-3deg);margin:0 0 1.2rem}
+p{margin:0 auto 1rem;max-width:42ch}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem;margin-top:1.8rem}
+.btn{display:inline-flex;align-items:center;min-height:3.2rem;padding:.8rem 1.6rem;border-radius:999px;border:1.5px solid var(--clay);background:var(--clay);color:#fff;font:600 .92rem "Figtree",sans-serif;text-decoration:none;transition:background .3s}
+.btn:hover{background:var(--clay-d)}
+.btn.soft{background:#fff;color:var(--ink);border-color:#E8DDD6}
+.btn.soft:hover{background:var(--oat)}
+:focus-visible{outline:2px solid var(--clay);outline-offset:4px}
+</style>
+</head>
+<body>
+<main>
+  <a href="/mt-apartment/" aria-label="M&amp;T Apartment – prima pagină">
+    <img class="logo" src="/mt-apartment/icon.svg" alt="" width="110" height="110" style="border-radius:28px">
+  </a>
+  <div class="num">404</div>
+  <h1>Pagina aceasta nu există</h1>
+  <p class="hand">dar apartamentul da ♡</p>
+  <p>Adresa e greșită sau pagina a fost mutată. Te ducem înapoi acasă.<br><span lang="en" style="color:var(--muted);font-size:.95rem">This page doesn’t exist – let’s take you home.</span></p>
+  <div class="actions">
+    <a class="btn" href="/mt-apartment/">Înapoi la site</a>
+    <a class="btn soft" href="/mt-apartment/#rezerva">Rezervă</a>
+  </div>
+</main>
+</body>
+</html>
