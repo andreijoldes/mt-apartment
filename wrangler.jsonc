@@ -5,6 +5,10 @@
   // Trebuie să fie identic cu numele proiectului din Cloudflare.
   "name": "mt-apartment",
   "compatibility_date": "2026-11-01",
+  // Site-ul răspunde doar pe mtapartment.ro, nu și pe adresa de test *.workers.dev
+  // (altfel Google ar vedea același site la două adrese).
+  "workers_dev": false,
+  "preview_urls": false,
   "assets": {
     "directory": "./",
     // Adresele greșite primesc pagina 404.html.

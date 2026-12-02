@@ -46,7 +46,7 @@
 <meta property="og:site_name" content="M&amp;T Apartment">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="ro" href="https://mtapartment.ro/">
-<link rel="alternate" hreflang="en" href="https://mtapartment.ro/en.html">
+<link rel="alternate" hreflang="en" href="https://mtapartment.ro/en">
 <link rel="alternate" hreflang="x-default" href="https://mtapartment.ro/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#FBF7F1">
@@ -1136,9 +1136,9 @@ document.querySelectorAll("[data-setlang]").forEach(function(b){ b.addEventListe
   var lang = b.getAttribute("data-setlang");
   setLang(lang); syncUrl(lang);
 }); });
-/* adresa din bară arată limba aleasă (index / en.html), ca linkul copiat să deschidă aceeași limbă */
+/* adresa din bară arată limba aleasă (/ sau /en; local: en.html), ca linkul copiat să deschidă aceeași limbă */
 function syncUrl(lang){
-  try{ var url = new URL(lang === "en" ? "en.html" : "./", location.href); url.hash = location.hash; if(url.href !== location.href) history.replaceState(null, "", url); }catch(e){}
+  try{ var url = new URL(lang === "en" ? (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "en.html" : "en") : "./", location.href); url.hash = location.hash; if(url.href !== location.href) history.replaceState(null, "", url); }catch(e){}
 }
 
 /* ---------- Pozele cu Turda de pe Wikimedia Commons (dacă nu merg, rămâne desenul) ---------- */

@@ -44,8 +44,8 @@ def main():
         swap(rf'<meta {attr} content="([^"]*)">',
              lambda m, k=key, a=attr: f'<meta {a} content="{esc(en[k])}" data-ro="{m.group(1)}">')
     swap(r'<meta property="og:locale" content="ro_RO">', '<meta property="og:locale" content="en_GB">')
-    swap(rf'<link rel="canonical" href="{re.escape(SITE)}">', f'<link rel="canonical" href="{SITE}en.html">')
-    swap(rf'<meta property="og:url" content="{re.escape(SITE)}">', f'<meta property="og:url" content="{SITE}en.html">')
+    swap(rf'<link rel="canonical" href="{re.escape(SITE)}">', f'<link rel="canonical" href="{SITE}en">')
+    swap(rf'<meta property="og:url" content="{re.escape(SITE)}">', f'<meta property="og:url" content="{SITE}en">')
 
     note = ("<!-- GENERAT AUTOMAT din index.html de build-en.py – nu modifica aici,\n"
             "     modifică index.html și rulează: python build-en.py -->\n")

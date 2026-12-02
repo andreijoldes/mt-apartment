@@ -34,12 +34,12 @@
 <title data-ro="Cazare Turda centru, lângă Salina Turda | M&amp;T Apartment">Turda Accommodation near Turda Salt Mine | M&amp;T Apartment</title>
 <!-- ✏️ Descrierea din Google -->
 <meta name="description" content="Fully equipped holiday apartment in central Turda, Romania, for up to 4 guests, with parking nearby. 5 km from Turda Salt Mine. From 200 lei/night." data-ro="Apartament în regim hotelier în centrul Turzii, complet utilat, pentru până la 4 persoane, cu parcare în apropiere. La 5 km de Salina Turda. De la 200 lei/noapte.">
-<link rel="canonical" href="https://mtapartment.ro/en.html">
+<link rel="canonical" href="https://mtapartment.ro/en">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="M&amp;T Apartment – Feel at home in central Turda" data-ro="M&T Apartment – Ca acasă, în centrul Turzii">
 <meta property="og:description" content="Fully equipped apartment in central Turda for up to 4 guests, parking nearby. From 200 lei/night." data-ro="Apartament complet utilat în centrul Turzii, până la 4 persoane, parcare în apropiere. De la 200 lei/noapte.">
-<meta property="og:url" content="https://mtapartment.ro/en.html">
+<meta property="og:url" content="https://mtapartment.ro/en">
 <!-- ✏️ Poza din previzualizarea linkului (WhatsApp/Facebook) – adresa completă -->
 <meta property="og:image" content="https://mtapartment.ro/imagini/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -48,7 +48,7 @@
 <meta property="og:site_name" content="M&amp;T Apartment">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="ro" href="https://mtapartment.ro/">
-<link rel="alternate" hreflang="en" href="https://mtapartment.ro/en.html">
+<link rel="alternate" hreflang="en" href="https://mtapartment.ro/en">
 <link rel="alternate" hreflang="x-default" href="https://mtapartment.ro/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#FBF7F1">
@@ -1138,9 +1138,9 @@ document.querySelectorAll("[data-setlang]").forEach(function(b){ b.addEventListe
   var lang = b.getAttribute("data-setlang");
   setLang(lang); syncUrl(lang);
 }); });
-/* adresa din bară arată limba aleasă (index / en.html), ca linkul copiat să deschidă aceeași limbă */
+/* adresa din bară arată limba aleasă (/ sau /en; local: en.html), ca linkul copiat să deschidă aceeași limbă */
 function syncUrl(lang){
-  try{ var url = new URL(lang === "en" ? "en.html" : "./", location.href); url.hash = location.hash; if(url.href !== location.href) history.replaceState(null, "", url); }catch(e){}
+  try{ var url = new URL(lang === "en" ? (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "en.html" : "en") : "./", location.href); url.hash = location.hash; if(url.href !== location.href) history.replaceState(null, "", url); }catch(e){}
 }
 
 /* ---------- Pozele cu Turda de pe Wikimedia Commons (dacă nu merg, rămâne desenul) ---------- */
