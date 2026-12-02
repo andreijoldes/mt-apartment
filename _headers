@@ -1,4 +1,4 @@
-# Reguli pentru Cloudflare Pages (pe GitHub Pages fișierul e ignorat).
+# Reguli pentru Cloudflare (pe GitHub Pages fișierul e ignorat).
 # Paginile .html nu sunt trecute aici: Cloudflare le verifică la fiecare vizită,
 # așa că textele modificate apar imediat.
 
@@ -27,10 +27,3 @@
 
 /icon-512.png
   Cache-Control: public, max-age=2592000
-
-# Adresa de test *.pages.dev nu apare în Google; apare doar domeniul propriu.
-https://:project.pages.dev/*
-  X-Robots-Tag: noindex
-
-https://:version.:project.pages.dev/*
-  X-Robots-Tag: noindex

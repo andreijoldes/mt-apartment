@@ -1,0 +1,13 @@
+// Setările pentru Cloudflare: site-ul e găzduit ca „Worker” cu fișiere statice.
+// La fiecare git push pe main, Cloudflare rulează „npx wrangler deploy” și urcă fișierele de aici.
+// Fișierele care NU se urcă pe site sunt trecute în .assetsignore.
+{
+  // Trebuie să fie identic cu numele proiectului din Cloudflare.
+  "name": "mt-apartment",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./",
+    // Adresele greșite primesc pagina 404.html.
+    "not_found_handling": "404-page"
+  }
+}

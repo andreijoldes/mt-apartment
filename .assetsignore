@@ -1,0 +1,12 @@
+# Fișiere din repo care NU se publică pe site (sunt doar pentru lucru).
+.git
+.github
+.claude
+.gitignore
+.nojekyll
+.assetsignore
+wrangler.jsonc
+README.md
+build-en.py
+node_modules
+.wrangler
