@@ -2,7 +2,7 @@
 
 Site de prezentare pentru M&T Apartment, apartament în regim hotelier în centrul Turzii.
 
-**Online:** https://andreijoldes.github.io/mt-apartment/
+**Online:** https://mtapartment.ro/
 
 ## Structura
 
@@ -23,7 +23,14 @@ Site de prezentare pentru M&T Apartment, apartament în regim hotelier în centr
 1. Editezi `index.html` (sau alte fișiere).
 2. `python build-en.py` – regenerează versiunea în engleză.
 3. `git add -A && git commit -m "ce ai schimbat" && git push`
-4. În 1–2 minute GitHub Pages publică singur varianta nouă.
+4. În 1–2 minute Cloudflare Pages publică singur varianta nouă.
+
+## Domeniu și găzduire
+
+- Domeniul `mtapartment.ro` e cumpărat prin Hostico; se administrează din panoul ROTLD.
+- Nameserverele domeniului duc la Cloudflare (DNS gratuit).
+- Site-ul e găzduit gratuit pe Cloudflare Pages, legat de acest repo: orice `git push` pe `main` îl publică.
+- Regulile de cache sunt în `_headers`.
 
 ## Rulare locală
 

@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SITE = "https://andreijoldes.github.io/mt-apartment/"
+SITE = "https://mtapartment.ro/"
 
 
 def esc(text):
