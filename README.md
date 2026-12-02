@@ -16,6 +16,7 @@ Site de prezentare pentru M&T Apartment, apartament în regim hotelier în centr
   Tot aici: pozele cu Turda (de pe Wikimedia Commons) și `og.jpg` (poza din previzualizarea linkului).
 - `icon.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest` – iconițe.
 - `robots.txt`, `sitemap.xml` – pentru Google.
+- `_headers` – cât timp păstrează browserul pozele și fonturile (folosit de Cloudflare Pages).
 
 ## Cum modifici
 

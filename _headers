@@ -1,0 +1,36 @@
+# Reguli pentru Cloudflare Pages (pe GitHub Pages fișierul e ignorat).
+# Paginile .html nu sunt trecute aici: Cloudflare le verifică la fiecare vizită,
+# așa că textele modificate apar imediat.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Fonturile nu se schimbă niciodată: browserul le păstrează un an.
+/fonturi/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Pozele și iconițele: browserul le păstrează 30 de zile.
+# ✏️ Dacă înlocuiești o poză, dă-i un nume nou (și schimbă-l în index.html),
+#    altfel cine a mai intrat pe site o poate vedea pe cea veche până la 30 de zile.
+/imagini/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/icon.svg
+  Cache-Control: public, max-age=2592000
+
+/apple-touch-icon.png
+  Cache-Control: public, max-age=2592000
+
+/icon-192.png
+  Cache-Control: public, max-age=2592000
+
+/icon-512.png
+  Cache-Control: public, max-age=2592000
+
+# Adresa de test *.pages.dev nu apare în Google; apare doar domeniul propriu.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
